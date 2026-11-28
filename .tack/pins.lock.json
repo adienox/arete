@@ -3,17 +3,17 @@
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-calendar",
-    "rev": "dfbed6979f61186876140270aa78b164c9a01aa7",
-    "narHash": "sha256-FMhDSkWikcFSa4ceIZHQOePr+7dYfgKOGVld4cGf9pU=",
-    "lastModified": 1795625425
+    "rev": "5c8db5785649405f038a79bd5634be3ac187e838",
+    "narHash": "sha256-3iFBpB/h7JkJDQFUPHerNBmOU0VwgdZJ8qPbQNCr+ek=",
+    "lastModified": 1795904541
   },
   "dfiles": {
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-files",
-    "rev": "b150a709afbc090191ff06a9622a45ebe847d553",
-    "narHash": "sha256-IIuZhraqnf37/Sq2pf0T9qDpSgKu1M9DGWqHXJMXWXQ=",
-    "lastModified": 1795799652
+    "rev": "63f6ed63e3e27d862954b0888987c2ec423fe154",
+    "narHash": "sha256-ySr0639Y7BwjKnqmvPyVZGw1flp0yN4tu+MtL2yFnfk=",
+    "lastModified": 1795893490
   },
   "disko": {
     "type": "github",
@@ -35,9 +35,9 @@
     "type": "github",
     "owner": "AvengeMedia",
     "repo": "dms-plugin-registry",
-    "rev": "a53d88c62246bd75838ba0348d1a910b8e8019f6",
-    "narHash": "sha256-oe81tAxracOhwlAWB8e88hy6kgezG+9cE5bQPyl00CI=",
-    "lastModified": 1795844083
+    "rev": "5d4e764372d3b5e43a599497a4b3fa3c72458357",
+    "narHash": "sha256-hLEbsRCcIGC7jEmOfKKWiSqENFCrqrd4vXq5uCXDm2Y=",
+    "lastModified": 1795879177
   },
   "home-manager": {
     "type": "github",
@@ -75,9 +75,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
-    "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
-    "lastModified": 1795234589
+    "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
+    "narHash": "sha256-lyvlcjA/bJySrgwKiEoIYFNkDJM6aOck6/9gGRm9He4=",
+    "lastModified": 1795761588
   },
   "quadlet-nix": {
     "type": "github",
