@@ -22,6 +22,9 @@ object per change.
 Notes
   * The headset accepts ONE control connection at a time: close the Sony phone
     app's connection first or this fails with "connection refused/busy".
+  * The positional address may be a Bluetooth MAC or a device name (case-
+    insensitive, partial match allowed). Names are matched against connected
+    devices only.
   * XM6 quirk: a query cannot tell "noise cancelling" from "off", so `mode`
     may read as unknown until the headset sends a change notification.
   * Listening mode (standard / background / cinema, plus the background-music
@@ -57,6 +60,7 @@ def _examples(prog):
     rows = [(prog, "# show help (no arguments)"),
             (prog + " --status", "# auto-find a connected Sony, show full status"),
             (prog + " AA:BB:CC:DD:EE:FF --mode ambient --ambient 15 --voice on", ""),
+            (prog + " \"WH-1000XM6\" --mode nc", "# device name instead of a MAC"),
             (prog + " --mode nc", ""),
             (prog + " --chat off --chat-ends standard", ""),
             (prog + " --listening cinema", "# XM6: standard / background / cinema / cafe"),
@@ -783,6 +787,7 @@ DEFERRED_GIVE_UP = 5.0    # a late feature the headset never announces
 LINGER_SECONDS = 1.5      # session: after stdin closes, let the headset answer
 
 SONY_NAME = re.compile(r"\b(WH|WF)-[\w-]+|LinkBuds|\bULT\b|\bSony\b", re.I)
+MAC_RE = re.compile(r"^[0-9A-F]{2}(:[0-9A-F]{2}){5}$", re.I)
 
 
 def connect(address):
@@ -813,19 +818,48 @@ def connect(address):
     raise error
 
 
-def autodetect():
-    """Address of a connected device whose name looks like a Sony headset."""
-    out = subprocess.run(["bluetoothctl", "devices", "Connected"], capture_output=True, text=True, timeout=5).stdout
+def _bt_devices(*flt):
+    """[(mac, name)] from `bluetoothctl devices [Connected]`."""
+    out = subprocess.run(["bluetoothctl", "devices", *flt], capture_output=True,
+                         text=True, timeout=5).stdout
     found = []
     for line in out.splitlines():
         m = re.match(r"Device\s+([0-9A-F:]{17})\s+(.*)", line, re.I)
-        if m and SONY_NAME.search(m.group(2)):
-            found.append((m.group(1), m.group(2)))
+        if m:
+            found.append((m.group(1), m.group(2).strip()))
+    return found
+
+
+def _pick(devices, wanted):
+    """Exact name match wins, else substring match. Returns a list."""
+    exact = [d for d in devices if d[1].lower() == wanted]
+    return exact or [d for d in devices if wanted in d[1].lower()]
+
+
+def resolve_address(spec):
+    """A MAC passes through; anything else is looked up by device name."""
+    if MAC_RE.match(spec):
+        return spec
+    wanted = spec.strip().lower()
+    matches = _pick(_bt_devices("Connected"), wanted)
+    if len(matches) == 1:
+        return matches[0][0]
+    if matches:
+        raise SystemExit("%r matches several connected devices, be more specific:\n" % spec +
+                         "\n".join("  %s  %s" % d for d in matches))
+    if _pick(_bt_devices(), wanted):
+        raise SystemExit("%r is paired but not connected; connect it first." % spec)
+    raise SystemExit("No device named like %r found." % spec)
+
+
+def autodetect():
+    """Address of a connected device whose name looks like a Sony headset."""
+    found = [d for d in _bt_devices("Connected") if SONY_NAME.search(d[1])]
     if len(found) == 1:
         return found[0][0]
     if not found:
-        raise SystemExit("No connected Sony headset found; pass the MAC address.")
-    raise SystemExit("Several Sony devices connected, pass one MAC address:\n" +
+        raise SystemExit("No connected Sony headset found; pass the MAC address or name.")
+    raise SystemExit("Several Sony devices connected, pass one MAC address or name:\n" +
                      "\n".join("  %s  %s" % d for d in found))
 
 
@@ -1022,7 +1056,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Control a Sony headset's ambient sound / NC / Speak-to-Chat.",
                                  formatter_class=argparse.RawDescriptionHelpFormatter,
                                  epilog="Examples" + DOC.split("Examples", 1)[1])
-    ap.add_argument("address", nargs="?", help="Bluetooth MAC (default: auto-detect a connected Sony)")
+    ap.add_argument("address", nargs="?",
+                    help="Bluetooth MAC or device name, e.g. \"WH-1000XM6\" "
+                         "(default: auto-detect a connected Sony)")
     ap.add_argument("--mode", choices=["nc", "ambient", "adaptive", "off"])
     ap.add_argument("--ambient", type=int, metavar="0-20", help="ambient level (switches to ambient if not already)")
     ap.add_argument("--voice", choices=["on", "off"], help="voice passthrough (ambient modes)")
@@ -1085,7 +1121,7 @@ def main(argv=None):
     if args.mode:
         actions.append(("mode", args.mode))
 
-    address = args.address or autodetect()
+    address = resolve_address(args.address) if args.address else autodetect()
     try:
         sock = connect(address)
     except OSError as err:

@@ -9,9 +9,10 @@ set -euo pipefail
 
 level="$1"
 
+DEVICE="ichos"
 
 if [[ "$level" == "off" ]]; then
-    exec sonyctl --mode nc
+    exec sonyctl --mode nc "$DEVICE"
 else
-    exec sonyctl --ambient "$level"
+    exec sonyctl --ambient "$level" "$DEVICE"
 fi
