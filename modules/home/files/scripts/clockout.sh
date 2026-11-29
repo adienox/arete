@@ -2,6 +2,8 @@
 
 STATE_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/org-clock-button-pause"
 
+rm ~/.local/share/arete-state/clockin
+
 # Exit if resuming from pause
 if [[ "$ORG_CLOCK_PAUSED" == "true" ]]; then
     echo '{ "command": ["set_property", "pause", true] }' | socat - /tmp/mpv-clockin.sock
@@ -34,7 +36,7 @@ CURRENT_SSID=$(nmcli -g GENERAL.CONNECTION device show | head -n1)
 # get back to ambient mode
 for allowed in "${ALLOWED_WIFI_NETWORKS[@]}"; do
     if [[ "$CURRENT_SSID" == "$allowed" ]]; then
-        sonyctl --ambient 10 2>/dev/null || true
+        sonyctl --ambient 10 "ichos" 2>/dev/null || true
         break
     fi
 done

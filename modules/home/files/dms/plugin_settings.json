@@ -58,7 +58,8 @@
   "aiUsage": {
     "enabled": true,
     "piSessionsDir": "~/.pi/agent/sessions",
-    "openRouterApiKeyFile": "~/.config/sops-nix/secrets/services/dms-open-router"
+    "openRouterApiKeyFile": "~/.config/sops-nix/secrets/dms/open-router",
+    "refreshInterval": 60
   },
   "dankClight": {
     "enabled": false
@@ -116,7 +117,7 @@
     "sparkyApiKey": "",
     "logWaterAmountMl": 350,
     "refreshInterval": 60,
-    "sparkyApiKeyFile": "~/.config/sops-nix/secrets/services/dms-sparky",
+    "sparkyApiKeyFile": "~/.config/sops-nix/secrets/dms/sparky",
     "goalMl": "3500"
   }
 }

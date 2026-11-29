@@ -2,13 +2,15 @@
 
 playerctl -a pause
 
+touch ~/.local/share/arete-state/clockin
+
 # Exit if resuming from pause
 if [[ "$ORG_CLOCK_PAUSED" == "true" ]]; then
     echo '{ "command": ["set_property", "pause", false] }' | socat - /tmp/mpv-clockin.sock
     exit 0
 fi
 
-HEADPHONES="WH-1000XM6"
+HEADPHONES="ichos"
 MUSIC_DIR="$HOME/Music/focus/"
 
 SETTINGS_FILE="$HOME/.cache/clockin-settings.json"
@@ -27,7 +29,7 @@ if [[ -n "$DEVICE" ]] &&
    bluetoothctl info "$DEVICE" | grep -q "Connected: yes"; then
 
     # Turn on ANC
-    setsid -f sonyctl -mode nc
+    setsid -f sonyctl -mode nc "$DEVICE"
 
     # Play focus music if exists
     [[ -n "$TRACK" ]] || exit 0

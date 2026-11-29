@@ -1021,5 +1021,7 @@
   "batteryMonitorTimeout": 0,
   "batteryPostLockMonitorTimeout": 30,
   "batterySuspendTimeout": 1800,
-  "batterySuspendBehavior": 2
+  "batterySuspendBehavior": 2,
+  "soundPluggedIn": false,
+  "soundLogin": false
 }
