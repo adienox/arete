@@ -45,7 +45,10 @@ let
       spawn-sh = [ "vicinae vicinae://launch/core/search-emojis" ];
     };
     "Mod+XF86AudioMedia" = titled "Dictation" {
-      spawn-sh = [ "vicinae vicinae://launch/dictation/dictate" ];
+      spawn-sh = [ "vicinae dictation toggle" ];
+    };
+    "Alt+XF86AudioPlay" = titled "Dictation" {
+      spawn-sh = [ "vicinae dictation toggle" ];
     };
     "Alt+C" = titled "Open Launcher: Clipboard History" {
       spawn-sh = [ "vicinae vicinae://launch/clipboard/history" ];
