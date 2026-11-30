@@ -4,7 +4,7 @@
     enable = true;
 
     extraEnvironment = {
-      PORT = "3000";
+      PORT = "3333";
       NEXTAUTH_URL = "https://karakeep.${vars.domain}";
       DISABLE_SIGNUPS = "false";
       DISABLE_NEW_RELEASE_CHECK = "true";
