@@ -24,6 +24,7 @@ let
     "radicale"
     "speedtest-tracker"
     "dynacat"
+    "forgejo"
   ];
 in
 {
