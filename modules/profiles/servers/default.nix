@@ -45,7 +45,7 @@
 
   nix.gc = {
     automatic = true;
-    dates = "daily";
+    dates = "06:00";
     options = "--delete-older-than 7d";
     persistent = true;
   };
@@ -61,9 +61,11 @@
       "--no-write-lock-file"
       "-L"
     ];
-    dates = "weekly";
-    randomizedDelaySec = "45min";
-    persistent = true;
-    allowReboot = false;
+    dates = "03:00";
+    allowReboot = true;
+    rebootWindow = {
+      lower = "03:00";
+      upper = "05:00";
+    };
   };
 }
