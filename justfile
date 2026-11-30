@@ -13,7 +13,7 @@ update:
 # build locally and deploy to a remote host (e.g. `just deploy anomaly`)
 deploy host:
     @just _diff
-    @nh os switch .#{{ host }} -H {{ host }} --target-host {{ remote_user }}@{{ host }}
+    @nh os switch .#{{ host }} --build-host {{ remote_user }}@{{ host }} --target-host {{ remote_user }}@{{ host }}
 
 # Fetch a day's report from anomaly
 report date=`date +%F`:

@@ -17,12 +17,12 @@
 
       server = {
         DOMAIN = vars.domain;
-        ROOT_URL = "https://${vars.domain}/";
+        ROOT_URL = "https://git.${vars.domain}/";
         HTTP_ADDR = "127.0.0.1"; # only reachable via the reverse proxy
         HTTP_PORT = 3000;
 
         START_SSH_SERVER = false;
-        SSH_DOMAIN = vars.domain;
+        SSH_DOMAIN = "git.${vars.domain}";
       };
 
       service = {
