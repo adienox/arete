@@ -55,12 +55,6 @@
   system.autoUpgrade = {
     enable = true;
     flake = "github:adienox/arete#${hostname}";
-    flags = [
-      "--update-input"
-      "nixpkgs"
-      "--no-write-lock-file"
-      "-L"
-    ];
     dates = "03:00";
     allowReboot = true;
     rebootWindow = {
