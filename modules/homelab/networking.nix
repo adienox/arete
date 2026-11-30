@@ -135,8 +135,9 @@ in
 
       systemd.services.technitium-zones = {
         after = [ "technitium-dns-server.service" ];
+        requires = [ "technitium-dns-server.service" ];
+        partOf = [ "technitium-dns-server.service" ]; # restart this when technitium restarts
         wantedBy = [ "multi-user.target" ];
-        # rerun the sync when the record set changes
         restartTriggers = [ (builtins.toJSON (builtins.attrNames cfg.hosts)) ];
         path = [ pkgs.curl ];
         serviceConfig = {
@@ -147,9 +148,15 @@ in
         script = ''
           TECH_TOKEN=$(< "$CREDENTIALS_DIRECTORY/token")
           api=http://127.0.0.1:5380/api
-          curl -fsS "$api/zones/create?token=$TECH_TOKEN&zone=${cfg.zone}&type=Primary" || true
+
+          # retry while the API port is still closed (~30s window)
+          tcurl() {
+            curl -fsS --retry 30 --retry-connrefused --retry-delay 1 "$@"
+          }
+
+          tcurl "$api/zones/create?token=$TECH_TOKEN&zone=${cfg.zone}&type=Primary" || true
           ${lib.concatMapStringsSep "\n" (h: ''
-            curl -fsS "$api/zones/records/add?token=$TECH_TOKEN&zone=${cfg.zone}&domain=${h}.${cfg.zone}&type=A&ipAddress=${cfg.ip}&overwrite=true"
+            tcurl "$api/zones/records/add?token=$TECH_TOKEN&zone=${cfg.zone}&domain=${h}.${cfg.zone}&type=A&ipAddress=${cfg.ip}&overwrite=true"
           '') (builtins.attrNames cfg.hosts)}
         '';
       };
