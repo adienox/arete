@@ -29,13 +29,6 @@
         RequestTTY = "yes";
       };
 
-      "services" = {
-        HostName = "impel";
-        User = "nox";
-        RemoteCommand = "cd /home/nox/services && fish -l";
-        RequestTTY = "yes";
-      };
-
       "kindle" = {
         HostName = "kindle";
         User = "root";

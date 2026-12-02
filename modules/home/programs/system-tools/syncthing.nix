@@ -33,6 +33,7 @@
     settings.devices = vars.syncthing.devices;
 
     overrideFolders = false;
+    # FIXME: update the following to also be able to specify which host can share the folder from
     settings.folders = {
       "screenshots" = {
         devices = [

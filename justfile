@@ -10,6 +10,11 @@ update:
     @just _diff
     @nh os switch
 
+pull:
+    @echo "Pulling changes from git…"
+    @git pull
+    @nh os switch
+
 # build locally and deploy to a remote host (e.g. `just deploy anomaly`)
 deploy host:
     @just _diff
@@ -87,7 +92,7 @@ _commit msg:
 
 # nh clean
 clean:
-    nh clean all
+    nh clean all --no-direnv --optimise -a
 
 addon addon:
     @nix run github:osipog/nix-firefox-addons#search-addon {{ addon }}

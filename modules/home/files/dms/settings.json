@@ -294,7 +294,7 @@
     {
       "id": "brightnessSlider",
       "enabled": true,
-      "deviceName": "backlight:amdgpu_bl1",
+      "deviceName": "ddc:i2c-16",
       "w": 4,
       "h": 1,
       "col": 4,
@@ -1032,11 +1032,13 @@
   "touchpadScrollFactor": 1,
   "batteryScaleToChargeLimit": true,
   "batteryScaleAlertThresholds": true,
-  "batteryLockTimeout": 180,
+  "batteryLockTimeout": 120,
   "batteryMonitorTimeout": 0,
   "batteryPostLockMonitorTimeout": 30,
-  "batterySuspendTimeout": 1800,
+  "batterySuspendTimeout": 900,
   "batterySuspendBehavior": 2,
   "soundPluggedIn": false,
-  "soundLogin": false
+  "soundLogin": false,
+  "powerActionHoldDuration": 0.75,
+  "displayShowDisconnected": true
 }
