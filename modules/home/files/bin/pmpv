@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# pmpv: play a Piped video in mpv (up to 1440p), with desktop notifications
+# usage: pmpv URL_OR_ID [TITLE]
+api=https://piped-api.adhk.dev
+
+# notify [-r ID] [-u urgency] BODY ; never fails the script if no daemon is running
+notify() {
+  local id=0 urgency=normal
+  while getopts "r:u:" o; do
+    case $o in
+      r) id=$OPTARG ;;
+      u) urgency=$OPTARG ;;
+      *) ;;
+    esac
+  done
+  shift $((OPTIND - 1))
+  notify-send -p -a pmpv -i video-x-generic -u "$urgency" -r "$id" "pmpv" "$1" 2>/dev/null || echo 0
+}
+
+# escape characters that some daemons treat as markup
+esc() { sed 's/&/\&amp;/g; s/</\&lt;/g' <<<"$1"; }
+
+arg=${1:?usage: pmpv URL_OR_ID [TITLE]}
+
+# bare ID, piped/youtube watch URLs, youtu.be and shorts links
+id=$(sed -E 's#^.*(v=|youtu\.be/|shorts/)##' <<<"$arg" | cut -c1-11)
+
+# optional title from the caller; strip the site suffix from page titles
+title=$(sed -E 's/ - (Piped|YouTube)$//' <<<"${2:-}")
+label=${title:-$id}
+
+nid=$(notify "Fetching: $(esc "$label")")
+
+if ! json=$(curl -fsS --compressed --max-time 15 "$api/streams/$id"); then
+  notify -r "$nid" -u critical "API request failed: $(esc "$label")" >/dev/null
+  exit 1
+fi
+
+# title, video url, audio url, fallback manifest (empty string if missing)
+mapfile -t info < <(jq -r '
+  .title,
+  ([.videoStreams[]
+    | select(.videoOnly and .height <= 1440 and (.codec | test("^(vp9|av01|avc1)")))]
+    | sort_by(-.height, (.codec | startswith("vp9") | not))[0].url // ""),
+  ([.audioStreams[] | select(.format == "M4A")] as $m
+    | ([$m[] | select(.audioTrackType == "ORIGINAL" or .audioTrackType == null)]
+       | if length > 0 then . else $m end)
+    | sort_by(-.bitrate)[0].url // ""),
+  (.hls // .dash // "")' <<<"$json")
+
+# prefer the caller's title, fall back to the API's
+title=${title:-${info[0]}}
+video=${info[1]}
+audio=${info[2]}
+manifest=${info[3]}
+
+opts=(--ytdl=no --force-media-title="$title"
+      --script-opts-append="denote-notes-source=https://www.youtube.com/watch?v=$id"
+      --cache=yes --demuxer-max-bytes=400MiB --demuxer-readahead-secs=60)
+
+if [[ -n $video && -n $audio ]]; then
+  notify -r "$nid" "Starting: $(esc "$title")" >/dev/null
+  mpv "${opts[@]}" "$video" --audio-file="$audio"
+elif [[ -n $manifest ]]; then
+  notify -r "$nid" "Starting (HLS fallback): $(esc "$title")" >/dev/null
+  mpv "${opts[@]}" --hls-bitrate=10000000 "$manifest"
+else
+  notify -r "$nid" -u critical "No playable streams: $(esc "$title")" >/dev/null
+  exit 1
+fi
