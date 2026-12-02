@@ -1,6 +1,6 @@
 { pkgs, ... }:
 let
-  emacsPkg = pkgs.emacs-pgtk;
+  emacsPkg = pkgs.emacs;
 
   emacsclient-capture = pkgs.writeShellScriptBin "emacsclient-capture" ''
     emacsclient -c -F '((name . "emacs-capture"))' "$@"

@@ -128,6 +128,7 @@
   {
     window-rule._children = [
       { match._props.app-id = "emacs"; }
+      { match._props.app-id = "Emacs"; }
       { match._props.app-id = "spotify"; }
       { match._props.app-id = "org.gnome.Nautilus"; }
       { match._props.app-id = "org.freecad.FreeCAD"; }
@@ -170,7 +171,6 @@
     window-rule._children = [
       {
         match._props = {
-          app-id = "emacs";
           title = "emacs-main";
         };
       }
