@@ -23,7 +23,10 @@
 
   programs.vicinae = {
     enable = true;
-    package = pkgs.vicinae; # FIXME: remove after vicinae is fixed upstream
+
+    localAI.enable = true;
+    enableSoulver = true;
+    enableNumen = false;
 
     systemd = {
       enable = true;
@@ -49,7 +52,7 @@
 
       theme =
         let
-          dms = config.programs.dank-material-shell.enable;
+          dms = config.programs.dank-material-shell.enable or false;
         in
         {
           dark = {

@@ -44,6 +44,14 @@ in
         "sponsor"
       ];
 
+      dictation.preferences = {
+        model = "local:whisper-small.en-q5_1";
+        language = "en";
+        sound = true;
+        pauseMedia = true;
+        dictationAction = "paste";
+      };
+
       "@samlinville/tailscale".preferences = {
         tailscalePath = "${pkgs.tailscale}/bin/tailscale";
       };
