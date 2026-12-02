@@ -25,6 +25,7 @@ let
     "speedtest-tracker"
     "dynacat"
     "forgejo"
+    "minuspod"
   ];
 in
 {
