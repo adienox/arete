@@ -9,7 +9,8 @@
   imports = [
     inputs.nixos-hardware.nixosModules.framework-amd-ai-300-series
   ];
-  # boot.kernelPackages = pkgs.linuxPackages_zen;
+
+  boot.kernelPackages = pkgs.linuxPackages_zen;
 
   systemd.sleep.settings.Sleep = {
     AllowSuspendThenHibernate = "yes";
