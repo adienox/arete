@@ -9,7 +9,6 @@
   dbus,
   glfw,
 }:
-
 stdenv.mkDerivation rec {
   pname = "sony-device-center";
   version = "0.1.5";

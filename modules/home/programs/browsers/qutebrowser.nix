@@ -1,5 +1,8 @@
-{ pkgs, lib, ... }:
-let
+{
+  pkgs,
+  lib,
+  ...
+}: let
   impacted = pkgs.fetchurl {
     url = "https://emudhra.we-have-a-problem.com/impacted-intermediates.json";
     sha256 = "f67b3abe9b4879f4e91874ed041beccd71257f1db41c588c724ccf12aa90c59e";
@@ -27,15 +30,14 @@ let
       done
     '';
   };
-in
-{
+in {
   home.packages = with pkgs; [
     qutebrowser
     ungoogled-chromium
     emudhra-distrust
   ];
 
-  home.activation.emudhraDistrust = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+  home.activation.emudhraDistrust = lib.hm.dag.entryAfter ["writeBoundary"] ''
     run ${emudhra-distrust}/bin/emudhra-distrust
   '';
 }

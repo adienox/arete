@@ -1,8 +1,6 @@
-{ config, ... }:
-let
+{config, ...}: let
   xdg = config.xdg;
-in
-{
+in {
   home.sessionVariables = {
     # Reducing direnv logs
     DIRENV_LOG_FORMAT = "";
@@ -32,5 +30,5 @@ in
     NIXPKGS_ALLOW_UNFREE = 1;
     _ZO_EXCLUDE_DIRS = "/nix/*:/sys/*:/run/*";
   };
-  home.sessionPath = [ "${xdg.dataHome}/npm-global/bin" ];
+  home.sessionPath = ["${xdg.dataHome}/npm-global/bin"];
 }

@@ -1,10 +1,13 @@
-{ pkgs, vars, ... }:
 {
+  pkgs,
+  vars,
+  ...
+}: {
   systemd.user.services.commands-api = {
     Unit = {
       Description = "Commands API";
-      After = [ "graphical-session.target" ];
-      Requires = [ "graphical-session.target" ];
+      After = ["graphical-session.target"];
+      Requires = ["graphical-session.target"];
     };
 
     Service = {
@@ -14,7 +17,7 @@
     };
 
     Install = {
-      WantedBy = [ "graphical-session.target" ];
+      WantedBy = ["graphical-session.target"];
     };
   };
 }

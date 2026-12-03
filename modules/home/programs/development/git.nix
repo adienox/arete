@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{pkgs, ...}: {
   programs = {
     git = {
       enable = true;
@@ -35,5 +34,4 @@
       git.enable = true;
     };
   };
-
 }

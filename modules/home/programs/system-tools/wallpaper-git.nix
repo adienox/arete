@@ -4,8 +4,7 @@
   lib,
   vars,
   ...
-}:
-let
+}: let
   binPath = lib.makeBinPath [
     pkgs.bash
     pkgs.git
@@ -19,8 +18,7 @@ let
     pkgs.gnused
     pkgs.findutils
   ];
-in
-{
+in {
   systemd.user.paths.wallpaper-git = {
     Unit.Description = "Watch the wallpapers repo for new files";
 
@@ -29,20 +27,20 @@ in
       Unit = "wallpaper-git.service";
     };
 
-    Install.WantedBy = [ "graphical-session.target" ];
+    Install.WantedBy = ["graphical-session.target"];
   };
 
   systemd.user.services.wallpaper-git = {
     Unit = {
       Description = "Offer to commit/push, rename, or file a newly added wallpaper";
-      After = [ "graphical-session.target" ];
-      PartOf = [ "graphical-session.target" ];
+      After = ["graphical-session.target"];
+      PartOf = ["graphical-session.target"];
     };
 
     Service = {
       Type = "oneshot";
       ExecStart = "${pkgs.bash}/bin/bash ${vars.paths.scripts}/wallpaper-git.sh ${vars.paths.wallpapers}";
-      Environment = [ "PATH=${binPath}" ];
+      Environment = ["PATH=${binPath}"];
     };
   };
 }

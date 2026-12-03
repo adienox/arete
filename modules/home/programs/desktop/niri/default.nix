@@ -2,8 +2,7 @@
   pkgs,
   helpers,
   ...
-}:
-{
+}: {
   imports = [
     ./screenshot-url-tag.nix
     ./binds.nix
@@ -30,8 +29,8 @@
   systemd.user.services.niri-sidebar = {
     Unit = {
       Description = "niri-sidebar";
-      PartOf = [ "graphical-session.target" ];
-      After = [ "graphical-session.target" ];
+      PartOf = ["graphical-session.target"];
+      After = ["graphical-session.target"];
       ConditionEnvironment = "NIRI_SOCKET";
     };
     Service = {
@@ -39,6 +38,6 @@
       Restart = "on-failure";
       RestartSec = 2;
     };
-    Install.WantedBy = [ "graphical-session.target" ];
+    Install.WantedBy = ["graphical-session.target"];
   };
 }

@@ -1,12 +1,17 @@
-{ config, lib, ... }: {
+{
+  config,
+  lib,
+  ...
+}: {
   nix.settings = {
     # NixOS merges these with the default cache.nixos.org entries
-    substituters = [
-      "https://nix-community.cachix.org"
-      "https://vicinae.cachix.org"
-      "https://cache.nixos-cuda.org"
-    ]
-    ++ lib.optional (config.networking.hostName != "anomaly") "https://cache.adhk.dev";
+    substituters =
+      [
+        "https://nix-community.cachix.org"
+        "https://vicinae.cachix.org"
+        "https://cache.nixos-cuda.org"
+      ]
+      ++ lib.optional (config.networking.hostName != "anomaly") "https://cache.adhk.dev";
 
     trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="

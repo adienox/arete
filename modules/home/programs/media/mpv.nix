@@ -3,11 +3,10 @@
   pkgs,
   vars,
   ...
-}:
-{
+}: {
   programs.mpv = {
     enable = true;
-    defaultProfiles = [ "gpu-hq" ];
+    defaultProfiles = ["gpu-hq"];
 
     bindings = {
       l = "seek 5";
@@ -77,6 +76,17 @@
         keeponpause = "bottombar";
         window_top_bar = "no";
         hide_empty_playlist_button = "no";
+      };
+      console = {
+        font = vars.fonts.variable;
+        font_size = 24;
+        scale = 1.2;
+      };
+      denote-notes = {
+        notes_dir = vars.paths.notes;
+        keywords = "video";
+        pause_on_note = "yes";
+        # prompt_cmd = "fuzzel --dmenu --lines 0 --prompt %p";
       };
     };
   };

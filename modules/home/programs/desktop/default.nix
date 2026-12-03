@@ -1,5 +1,8 @@
-{ pkgs, vars, ... }:
-let
+{
+  pkgs,
+  vars,
+  ...
+}: let
   phone-connect = pkgs.makeDesktopItem {
     icon = "smartphone";
     name = "phone-connect";
@@ -7,8 +10,7 @@ let
     desktopName = "Phone Connect";
     terminal = false;
   };
-in
-{
+in {
   imports = [
     ./niri
     ./vicinae

@@ -14,7 +14,7 @@ notify() {
     esac
   done
   shift $((OPTIND - 1))
-  notify-send -p -a pmpv -i video-x-generic -u "$urgency" -r "$id" "pmpv" "$1" 2>/dev/null || echo 0
+  notify-send -p -a MPV -i video-x-generic -u "$urgency" -r "$id" "Handing off to mpv" "$1" 2>/dev/null || echo 0
 }
 
 # escape characters that some daemons treat as markup

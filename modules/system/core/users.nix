@@ -2,8 +2,7 @@
   pkgs,
   vars,
   ...
-}:
-{
+}: {
   programs.fish.enable = true;
   services.accounts-daemon.enable = true;
 

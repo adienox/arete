@@ -1,5 +1,5 @@
-{ pkgs, ... }: {
-  environment.systemPackages = [ pkgs.sbctl ];
+{pkgs, ...}: {
+  environment.systemPackages = [pkgs.sbctl];
   boot.loader = {
     efi.canTouchEfiVariables = true;
     timeout = 1;
@@ -10,7 +10,7 @@
     maxGenerations = 8;
 
     style = {
-      wallpapers = [ ./assets/limine-wallpaper.png ];
+      wallpapers = [./assets/limine-wallpaper.png];
       wallpaperStyle = "stretched";
 
       graphicalTerminal = {

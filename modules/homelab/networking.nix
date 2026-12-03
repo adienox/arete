@@ -3,15 +3,15 @@
   lib,
   pkgs,
   ...
-}:
-let
+}: let
   cfg = config.homelab.dns;
   dns = cfg.caddy.dns;
-  caddyHosts = lib.filterAttrs (
-    _: h: h.caddy && (h.upstream != null || h.extraConfig != "")
-  ) cfg.hosts;
-in
-{
+  caddyHosts =
+    lib.filterAttrs (
+      _: h: h.caddy && (h.upstream != null || h.extraConfig != "")
+    )
+    cfg.hosts;
+in {
   options.homelab.dns = {
     zone = lib.mkOption {
       type = lib.types.str;
@@ -23,7 +23,7 @@ in
     };
 
     hosts = lib.mkOption {
-      default = { };
+      default = {};
       description = ''
         Subdomains to create A records for, optionally proxied by Caddy.
         A bare port number is shorthand for an upstream on 127.0.0.1.
@@ -39,7 +39,7 @@ in
         }
       '';
       type = lib.types.attrsOf (
-        lib.types.coercedTo lib.types.port (port: { upstream = "127.0.0.1:${toString port}"; }) (
+        lib.types.coercedTo lib.types.port (port: {upstream = "127.0.0.1:${toString port}";}) (
           lib.types.submodule {
             options = {
               upstream = lib.mkOption {
@@ -114,15 +114,14 @@ in
       tls = lib.mkOption {
         type = lib.types.lines;
         default =
-          if dns.enable then
-            ''
-              tls {
-                dns ${dns.provider} {env.${dns.tokenVar}}
-                resolvers ${lib.concatStringsSep " " dns.resolvers}
-              }
-            ''
-          else
-            "tls internal";
+          if dns.enable
+          then ''
+            tls {
+              dns ${dns.provider} {env.${dns.tokenVar}}
+              resolvers ${lib.concatStringsSep " " dns.resolvers}
+            }
+          ''
+          else "tls internal";
         defaultText = "DNS-01 block if caddy.dns.enable, otherwise `tls internal`";
         description = "TLS directive(s) added to every generated vhost.";
       };
@@ -131,15 +130,15 @@ in
 
   config = lib.mkMerge [
     {
-      sops.secrets."homelab/technitium-token" = { };
+      sops.secrets."homelab/technitium-token" = {};
 
       systemd.services.technitium-zones = {
-        after = [ "technitium-dns-server.service" ];
-        requires = [ "technitium-dns-server.service" ];
-        partOf = [ "technitium-dns-server.service" ]; # restart this when technitium restarts
-        wantedBy = [ "multi-user.target" ];
-        restartTriggers = [ (builtins.toJSON (builtins.attrNames cfg.hosts)) ];
-        path = [ pkgs.curl ];
+        after = ["technitium-dns-server.service"];
+        requires = ["technitium-dns-server.service"];
+        partOf = ["technitium-dns-server.service"]; # restart this when technitium restarts
+        wantedBy = ["multi-user.target"];
+        restartTriggers = [(builtins.toJSON (builtins.attrNames cfg.hosts))];
+        path = [pkgs.curl];
         serviceConfig = {
           Type = "oneshot";
           RemainAfterExit = true;
@@ -165,25 +164,27 @@ in
     (lib.mkIf cfg.caddy.enable {
       services.caddy.enable = true;
       services.caddy.openFirewall = true;
-      services.caddy.virtualHosts = lib.mapAttrs' (
-        name: h:
-        lib.nameValuePair "${name}.${cfg.zone}" {
-          extraConfig = ''
-            ${cfg.caddy.tls}
-            ${lib.optionalString (h.upstream != null) "reverse_proxy ${h.upstream}"}
-            ${h.extraConfig}
-          '';
-        }
-      ) caddyHosts;
+      services.caddy.virtualHosts =
+        lib.mapAttrs' (
+          name: h:
+            lib.nameValuePair "${name}.${cfg.zone}" {
+              extraConfig = ''
+                ${cfg.caddy.tls}
+                ${lib.optionalString (h.upstream != null) "reverse_proxy ${h.upstream}"}
+                ${h.extraConfig}
+              '';
+            }
+        )
+        caddyHosts;
     })
 
     (lib.mkIf (cfg.caddy.enable && dns.enable) {
       # secret file contents: CF_API_TOKEN=<token>  (variable name = caddy.dns.tokenVar)
-      sops.secrets."homelab/caddy-dns".restartUnits = [ "caddy.service" ];
+      sops.secrets."homelab/caddy-dns".restartUnits = ["caddy.service"];
 
       services.caddy = {
         package = pkgs.caddy.withPlugins {
-          plugins = [ dns.plugin ];
+          plugins = [dns.plugin];
           hash = dns.hash;
         };
         environmentFile = config.sops.secrets."homelab/caddy-dns".path;

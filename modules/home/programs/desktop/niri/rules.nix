@@ -27,7 +27,7 @@
 
   {
     window-rule._children = [
-      { match._props.app-id = "at.yrlf.wl_mirror"; }
+      {match._props.app-id = "at.yrlf.wl_mirror";}
 
       {
         open-on-output = "HDMI-A-1";
@@ -38,23 +38,23 @@
 
   {
     window-rule._children = [
-      { match._props.app-id = "yad"; }
+      {match._props.app-id = "yad";}
 
-      { open-floating = true; }
+      {open-floating = true;}
     ];
   }
 
   {
     window-rule._children = [
-      { match._props.app-id = "org\\.kde\\.kdeconnect\\.daemon"; }
+      {match._props.app-id = "org\\.kde\\.kdeconnect\\.daemon";}
 
       {
         open-fullscreen = false;
         open-floating = true;
         draw-border-with-background = false;
-        border.off = { };
-        focus-ring.off = { };
-        shadow.off = { };
+        border.off = {};
+        focus-ring.off = {};
+        shadow.off = {};
         opacity = 0.700000;
         min-width = 1920;
         min-height = 1080;
@@ -69,9 +69,9 @@
 
   {
     window-rule._children = [
-      { match._props.app-id = "org.gnome.NautilusPreviewer"; }
-      { match._props.app-id = "com.gabm.satty"; }
-      { match._props.app-id = "imv"; }
+      {match._props.app-id = "org.gnome.NautilusPreviewer";}
+      {match._props.app-id = "com.gabm.satty";}
+      {match._props.app-id = "imv";}
       {
         match._props = {
           app-id = "dev.duxlabs.files";
@@ -89,7 +89,7 @@
 
   {
     window-rule._children = [
-      { match._props.app-id = "org.gnome.Calculator"; }
+      {match._props.app-id = "org.gnome.Calculator";}
 
       {
         default-column-width.fixed = 450;
@@ -101,9 +101,9 @@
 
   {
     window-rule._children = [
-      { match._props.title = "^agenda$"; }
-      { match._props.title = "^emacs-capture$"; }
-      { match._props.title = "^emacs-float$"; }
+      {match._props.title = "^agenda$";}
+      {match._props.title = "^emacs-capture$";}
+      {match._props.title = "^emacs-float$";}
 
       {
         default-column-width.fixed = 1100;
@@ -115,7 +115,7 @@
 
   {
     window-rule._children = [
-      { match._props.app-id = "org.kde.kdeconnect.daemon"; }
+      {match._props.app-id = "org.kde.kdeconnect.daemon";}
 
       {
         default-column-width.fixed = 380;
@@ -127,26 +127,26 @@
 
   {
     window-rule._children = [
-      { match._props.app-id = "emacs"; }
-      { match._props.app-id = "Emacs"; }
-      { match._props.app-id = "spotify"; }
-      { match._props.app-id = "org.gnome.Nautilus"; }
-      { match._props.app-id = "org.freecad.FreeCAD"; }
-      { match._props.app-id = "Spotify"; }
-      { match._props.app-id = "zen-twilight"; }
-      { match._props.app-id = "org.pipewire.Helvum"; }
-      { match._props.app-id = "btop.desktop"; }
-      { match._props.app-id = "dev.duxlabs.calendar"; }
-      { match._props.app-id = "dev.duxlabs.files"; }
-      { match._props.app-id = "org.qutebrowser.qutebrowser"; }
+      {match._props.app-id = "emacs";}
+      {match._props.app-id = "Emacs";}
+      {match._props.app-id = "spotify";}
+      {match._props.app-id = "org.gnome.Nautilus";}
+      {match._props.app-id = "org.freecad.FreeCAD";}
+      {match._props.app-id = "Spotify";}
+      {match._props.app-id = "zen-twilight";}
+      {match._props.app-id = "org.pipewire.Helvum";}
+      {match._props.app-id = "btop.desktop";}
+      {match._props.app-id = "dev.duxlabs.calendar";}
+      {match._props.app-id = "dev.duxlabs.files";}
+      {match._props.app-id = "org.qutebrowser.qutebrowser";}
 
-      { open-maximized = true; }
+      {open-maximized = true;}
     ];
   }
 
   {
     window-rule._children = [
-      { match._props.app-id = "zen-twilight"; }
+      {match._props.app-id = "zen-twilight";}
 
       {
         open-on-workspace = "web";
@@ -157,7 +157,7 @@
 
   {
     window-rule._children = [
-      { match._props.app-id = ".scrcpy-wrapped"; }
+      {match._props.app-id = ".scrcpy-wrapped";}
 
       {
         default-column-width.fixed = 448;
@@ -175,13 +175,13 @@
         };
       }
 
-      { open-on-workspace = "editor"; }
+      {open-on-workspace = "editor";}
     ];
   }
 
   {
     window-rule._children = [
-      { match._props.title = "^emacs-journal$"; }
+      {match._props.title = "^emacs-journal$";}
 
       {
         open-fullscreen = true;
@@ -192,10 +192,10 @@
 
   {
     window-rule._children = [
-      { match._props.app-id = "spotify"; }
-      { match._props.app-id = "dev.duxlabs.calendar"; }
+      {match._props.app-id = "spotify";}
+      {match._props.app-id = "dev.duxlabs.calendar";}
 
-      { open-on-workspace = "media"; }
+      {open-on-workspace = "media";}
     ];
   }
 
@@ -212,14 +212,14 @@
         default-column-width.fixed = 580;
         default-window-height.fixed = 500;
         open-floating = true;
-        shadow.off = { };
+        shadow.off = {};
       }
     ];
   }
 
   {
     window-rule._children = [
-      { match._props.is-window-cast-target = true; }
+      {match._props.is-window-cast-target = true;}
 
       {
         shadow.color = "#7d0d2d70";
@@ -247,12 +247,12 @@
     };
   }
 
-  { layer-rule.background-effect.xray = false; }
+  {layer-rule.background-effect.xray = false;}
 
   {
     layer-rule._children = [
-      { match._props.namespace = "dms:blurwallpaper"; }
-      { place-within-backdrop = true; }
+      {match._props.namespace = "dms:blurwallpaper";}
+      {place-within-backdrop = true;}
     ];
   }
 ]

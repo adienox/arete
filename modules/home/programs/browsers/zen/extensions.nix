@@ -1,4 +1,8 @@
-{ pkgs, inputs, ... }: {
+{
+  pkgs,
+  inputs,
+  ...
+}: {
   # nix run github:osipog/nix-firefox-addons#search-addon vimium
   #nixpkgs.overlays = [ inputs.nix-firefox-addons.overlays.default ];
 
@@ -78,7 +82,7 @@
           enableNotifications = false;
           redirects = [
             {
-              appliesTo = [ "main_frame" ];
+              appliesTo = ["main_frame"];
               description = "Reddit -> redlib";
               disabled = false;
               error = null;
@@ -93,7 +97,7 @@
               redirectUrl = "https://redlib.catsarch.com/$2";
             }
             {
-              appliesTo = [ "main_frame" ];
+              appliesTo = ["main_frame"];
               description = "redd.it -> redlib";
               disabled = false;
               error = null;
@@ -163,8 +167,7 @@
                 "f" = "hint -c span.titleline";
               };
               "youtube.com".nmaps = {
-                "f" =
-                  "hint -Jc a#video-title, ytd-channel-name#channel-name, h3.ytLockupMetadataViewModelHeadingReset, a.yt-simple-endpoint, div.ytTabShapeTab, button.ytp-button";
+                "f" = "hint -Jc a#video-title, ytd-channel-name#channel-name, h3.ytLockupMetadataViewModelHeadingReset, a.yt-simple-endpoint, div.ytTabShapeTab, button.ytp-button";
               };
               "search.brave.com".nmaps = {
                 "f" = "hint -Jc div.title, a.enrichment-card-item, button, textarea, input";

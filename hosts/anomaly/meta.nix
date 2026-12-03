@@ -3,5 +3,5 @@
 # (currently modules/profiles/servers/anomaly.nix).
 {
   role = "server";
-  profiles = [ "nvidia" ];
+  profiles = ["nvidia"];
 }

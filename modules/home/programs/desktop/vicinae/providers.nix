@@ -5,20 +5,20 @@
   osConfig ? null,
   vars,
   ...
-}:
-let
+}: let
   uwsm = osConfig != null && (osConfig.programs.uwsm.enable or false);
   notes = vars.paths.notes;
-  disableApps =
-    names:
+  disableApps = names:
     lib.genAttrs names (name: {
       enable = false;
     });
-in
-{
+in {
   programs.vicinae.settings = {
     providers = {
-      applications.preferences.launchPrefix = if uwsm then "uwsm app --" else "";
+      applications.preferences.launchPrefix =
+        if uwsm
+        then "uwsm app --"
+        else "";
       applications.entrypoints = disableApps [
         "cups"
         "gvim"
@@ -76,7 +76,7 @@ in
         archiveFile = "${notes}/inbox/archive.org";
       };
     };
-    imports = [ config.sops.templates."vicinae-secrets.json".path ];
+    imports = [config.sops.templates."vicinae-secrets.json".path];
   };
 
   sops.templates = {

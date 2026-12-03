@@ -3,9 +3,8 @@
   lib,
   vars,
   ...
-}:
-{
-  sops.secrets."homelab/n8n-runners-auth" = { };
+}: {
+  sops.secrets."homelab/n8n-runners-auth" = {};
 
   services.n8n = {
     enable = true;
@@ -24,7 +23,7 @@
   };
 
   # n8n's license (Sustainable Use) is classed as unfree in nixpkgs
-  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "n8n" ];
+  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) ["n8n"];
 
   homelab.dns.hosts.n8n = {
     upstream = "127.0.0.1:${config.services.n8n.environment.N8N_PORT}";

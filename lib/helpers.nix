@@ -5,11 +5,9 @@
 {
   lib,
   config,
-}:
-let
+}: let
   inherit (lib) mkIf;
-in
-rec {
+in rec {
   # Create a symlinked config file entry that points to a source outside /nix/store
   # This allows editing the source file without breaking the symlink
   #
@@ -18,11 +16,12 @@ rec {
   #     target = ".config/example/config.toml";
   #     source = "${vars.paths.homeFiles}/config.toml";
   #   }
-  mkSymlinkedFile =
-    { target, source }:
-    {
-      ${target}.source = config.lib.file.mkOutOfStoreSymlink source;
-    };
+  mkSymlinkedFile = {
+    target,
+    source,
+  }: {
+    ${target}.source = config.lib.file.mkOutOfStoreSymlink source;
+  };
 
   # Create multiple symlinked config file entries from a list and merge
   # them into a single attrset, suitable for `home.file`.
@@ -32,7 +31,7 @@ rec {
   #     { target = ".config/app"; source = "${vars.paths.homeFiles}/app"; }
   #     { target = ".local/bin"; source = "${vars.paths.homeFiles}/bin"; }
   #   ];
-  mkSymlinkedFiles = files: lib.foldl' (acc: f: acc // mkSymlinkedFile f) { } files;
+  mkSymlinkedFiles = files: lib.foldl' (acc: f: acc // mkSymlinkedFile f) {} files;
 
   # Create a home.file entry for a regular (copied) file
   # These files are copied into the nix store, not symlinked
@@ -42,11 +41,12 @@ rec {
   #     target = ".XCompose";
   #     source = ./files/.XCompose;
   #   }
-  mkConfigFile =
-    { target, source }:
-    {
-      ${target}.source = source;
-    };
+  mkConfigFile = {
+    target,
+    source,
+  }: {
+    ${target}.source = source;
+  };
 
   # Create multiple config file entries from a list and merge them into a
   # single attrset, suitable for `home.file`.
@@ -56,7 +56,7 @@ rec {
   #     { target = ".XCompose"; source = ./files/.XCompose; }
   #     { target = ".face"; source = ./files/profile.png; }
   #   ];
-  mkConfigFiles = files: lib.foldl' (acc: f: acc // mkConfigFile f) { } files;
+  mkConfigFiles = files: lib.foldl' (acc: f: acc // mkConfigFile f) {} files;
 
   # Convenience wrapper combining symlinked and copied files into a single
   # attrset suitable for `home.file`.
@@ -70,11 +70,10 @@ rec {
   #       { target = ".XCompose"; source = ./files/.XCompose; }
   #     ];
   #   };
-  mkFiles =
-    {
-      symlinked ? [ ],
-      copied ? [ ],
-    }:
+  mkFiles = {
+    symlinked ? [],
+    copied ? [],
+  }:
     mkSymlinkedFiles symlinked // mkConfigFiles copied;
 
   # Merge multiple enable options into a single config option, and enable
@@ -91,9 +90,11 @@ rec {
   #   (mkModuleGroup "dev"     [ "emacs" "direnv" ])
   # ];
   mkModuleGroup = name: modules: {
-    options.modules.${name}.enable = lib.mkEnableOption name // {
-      default = true;
-    };
+    options.modules.${name}.enable =
+      lib.mkEnableOption name
+      // {
+        default = true;
+      };
     config = mkIf config.modules.${name}.enable {
       modules = lib.genAttrs modules (_: {
         enable = lib.mkDefault true;

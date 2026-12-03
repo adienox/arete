@@ -14,7 +14,7 @@
                 type = "filesystem";
                 format = "vfat";
                 mountpoint = "/boot";
-                mountOptions = [ "umask=0077" ];
+                mountOptions = ["umask=0077"];
               };
             };
             luks = {
@@ -24,11 +24,11 @@
                 name = "crypted";
                 settings = {
                   allowDiscards = true;
-                  crypttabExtraOpts = [ "tpm2-device=auto" ];
+                  crypttabExtraOpts = ["tpm2-device=auto"];
                 };
                 content = {
                   type = "btrfs";
-                  extraArgs = [ "-f" ];
+                  extraArgs = ["-f"];
                   subvolumes = {
                     "/root" = {
                       mountpoint = "/";

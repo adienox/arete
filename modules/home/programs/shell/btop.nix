@@ -1,5 +1,4 @@
-{ config, ... }:
-{
+{config, ...}: {
   programs.btop = {
     enable = true;
     settings = {
@@ -7,7 +6,9 @@
       rounded_corners = false;
       proc_tree = true;
       color_theme =
-        if config.programs.dank-material-shell.enable or false then "dankcolors" else "default";
+        if config.programs.dank-material-shell.enable or false
+        then "dankcolors"
+        else "default";
       theme_background = false;
       disks_filter = "/"; # use with btrfs
     };

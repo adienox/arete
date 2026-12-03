@@ -1,10 +1,9 @@
-{ vars, ... }:
-{
+{vars, ...}: {
   sops = {
-    age.sshKeyPaths = [ "${vars.home}/.ssh/id_ed25519" ];
+    age.sshKeyPaths = ["${vars.home}/.ssh/id_ed25519"];
     defaultSopsFile = ../../secrets/secrets.sops.yaml;
-    secrets."services/tailscale" = { };
-    secrets."services/github" = { };
+    secrets."services/tailscale" = {};
+    secrets."services/github" = {};
   };
 
   # System secrets are decrypted by the initrd activation script, before

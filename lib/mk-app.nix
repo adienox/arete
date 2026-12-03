@@ -1,10 +1,8 @@
-{ pkgs }:
-{
+{pkgs}: {
   name,
   script,
-  runtimeInputs ? [ ],
-}:
-{
+  runtimeInputs ? [],
+}: {
   type = "app";
   program = "${
     pkgs.writeShellApplication {

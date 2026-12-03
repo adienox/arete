@@ -1,5 +1,8 @@
-{ pkgs, config, ... }:
-let
+{
+  pkgs,
+  config,
+  ...
+}: let
   screenshotDir = config.xdg.userDirs.extraConfig.SCREENSHOTS;
 
   targetAppId = "zen-twilight";
@@ -23,15 +26,14 @@ let
     [[ -f "$URL_FILE" ]] || exit 0
     ${pkgs.exiftool}/bin/exiftool -overwrite_original -Comment="$(cat "$URL_FILE")" "$LATEST" &>/dev/null
   '';
-in
-{
+in {
   systemd.user.paths.screenshot-url-tag = {
     Unit.Description = "Watch for new screenshots";
     Path = {
       PathChanged = screenshotDir;
       Unit = "screenshot-url-tag.service";
     };
-    Install.WantedBy = [ "graphical-session.target" ];
+    Install.WantedBy = ["graphical-session.target"];
   };
 
   systemd.user.services.screenshot-url-tag = {

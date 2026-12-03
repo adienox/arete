@@ -5,15 +5,13 @@
   makeWrapper,
   python3,
   ...
-}:
-let
+}: let
   # from manifest.json -> browser_specific_settings.gecko.id
   addonId = "tab-handoff@nox";
 
   # from background.js -> const HOST (the connectNative() argument)
   hostName = "nox.handoff_host";
-in
-{
+in {
   # programs.firefox.extensions = [ pkgs.tab-handoff.xpi ];
   xpi = stdenv.mkDerivation {
     pname = "tab-handoff";
@@ -32,7 +30,7 @@ in
     '';
 
     # home-manager's extensions option asserts on this
-    passthru = { inherit addonId; };
+    passthru = {inherit addonId;};
 
     meta = {
       description = "Tab Handoff: syncs active tab URL for phone handoff";
@@ -47,7 +45,7 @@ in
 
     src = ./.; # expects handoff_host.py in this directory
 
-    nativeBuildInputs = [ makeWrapper ];
+    nativeBuildInputs = [makeWrapper];
 
     installPhase = ''
       mkdir -p $out/bin $out/lib/mozilla/native-messaging-hosts

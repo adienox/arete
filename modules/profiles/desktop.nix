@@ -3,7 +3,6 @@
 # The shared workstation base imports this, so workstations are full desktops
 # by default. Other roles can opt in explicitly:
 #   profiles = [ "desktop" ]
-{ ... }:
-{
-  imports = [ ../system/desktop ];
+{...}: {
+  imports = [../system/desktop];
 }

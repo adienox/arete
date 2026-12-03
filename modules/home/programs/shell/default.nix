@@ -3,11 +3,9 @@
   helpers,
   vars,
   ...
-}:
-let
+}: let
   homeFiles = vars.paths.homeFiles;
-in
-{
+in {
   imports = [
     ./ghostty.nix
     ./bat.nix

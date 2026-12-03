@@ -1,4 +1,4 @@
-{ vars, ... }: {
+{vars, ...}: {
   services.ntfy-sh = {
     enable = true;
     settings = {

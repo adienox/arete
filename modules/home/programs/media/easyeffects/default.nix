@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-let
+{pkgs, ...}: let
   internalOutput = {
     node = "alsa_output.pci-0000_c1_00.6.analog-stereo";
     description = "Ryzen HD Audio Controller Analog Stereo";
@@ -19,8 +18,7 @@ let
       preset-name = preset;
     };
   };
-in
-{
+in {
   services.easyeffects = {
     enable = true;
 
@@ -32,24 +30,25 @@ in
     };
   };
 
-  xdg.dataFile = {
-    "easyeffects/output/fw13pro.json".source = ./fw13pro.json;
-    "easyeffects/input/mic.json".source = ./mic.json;
-    "easyeffects/output/flat.json".source = ./flat-output.json;
-    "easyeffects/input/flat.json".source = ./flat-input.json;
-  }
-  // autoload "output" internalOutput "fw13pro"
-  // autoload "input" internalInput "mic";
+  xdg.dataFile =
+    {
+      "easyeffects/output/fw13pro.json".source = ./fw13pro.json;
+      "easyeffects/input/mic.json".source = ./mic.json;
+      "easyeffects/output/flat.json".source = ./flat-output.json;
+      "easyeffects/input/flat.json".source = ./flat-input.json;
+    }
+    // autoload "output" internalOutput "fw13pro"
+    // autoload "input" internalInput "mic";
 
   systemd.user.services.mic-volume = {
     Unit = {
       Description = "Set mic volume";
-      After = [ "wireplumber.service" ];
+      After = ["wireplumber.service"];
     };
     Service = {
       Type = "oneshot";
       ExecStart = "${pkgs.wireplumber}/bin/wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 20%";
     };
-    Install.WantedBy = [ "default.target" ];
+    Install.WantedBy = ["default.target"];
   };
 }

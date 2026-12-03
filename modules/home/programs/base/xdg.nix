@@ -2,9 +2,8 @@
   config,
   pkgs,
   ...
-}:
-{
-  home.packages = [ pkgs.xdg-utils ];
+}: {
+  home.packages = [pkgs.xdg-utils];
   home.preferXdgDirectories = true;
 
   xdg = {
@@ -13,39 +12,35 @@
     mime.enable = true;
     #configFile."mimeapps.list".force = true;
 
-    userDirs =
-      let
-        userDirs = config.xdg.userDirs;
-      in
-      {
-        enable = true;
-        createDirectories = true;
-        desktop = null;
-        publicShare = null;
-        templates = null;
-        projects = "${userDirs.documents}/projects";
-        extraConfig = {
-          SCREENSHOTS = "${userDirs.pictures}/Screenshots";
-          RECORDINGS = "${userDirs.videos}/Recordings";
-          MAIL = "${config.xdg.dataHome}/Mail";
-          TAILDROP = "${userDirs.documents}/Taildrop";
-        };
-        setSessionVariables = true;
+    userDirs = let
+      userDirs = config.xdg.userDirs;
+    in {
+      enable = true;
+      createDirectories = true;
+      desktop = null;
+      publicShare = null;
+      templates = null;
+      projects = "${userDirs.documents}/projects";
+      extraConfig = {
+        SCREENSHOTS = "${userDirs.pictures}/Screenshots";
+        RECORDINGS = "${userDirs.videos}/Recordings";
+        MAIL = "${config.xdg.dataHome}/Mail";
+        TAILDROP = "${userDirs.documents}/Taildrop";
       };
+      setSessionVariables = true;
+    };
 
     mimeApps = {
       enable = true;
-      defaultApplications =
-        let
-          browser = "org.qutebrowser.qutebrowser.desktop";
-        in
-        {
-          "text/html" = browser;
-          "x-scheme-handler/http" = browser;
-          "x-scheme-handler/https" = browser;
-          "x-scheme-handler/about" = browser;
-          "x-scheme-handler/unknown" = browser;
-        };
+      defaultApplications = let
+        browser = "org.qutebrowser.qutebrowser.desktop";
+      in {
+        "text/html" = browser;
+        "x-scheme-handler/http" = browser;
+        "x-scheme-handler/https" = browser;
+        "x-scheme-handler/about" = browser;
+        "x-scheme-handler/unknown" = browser;
+      };
     };
   };
 }

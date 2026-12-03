@@ -4,8 +4,7 @@
   vars,
   role,
   ...
-}:
-{
+}: {
   imports = [
     ../../system/common.nix
     ./lid.nix

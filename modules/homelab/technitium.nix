@@ -1,4 +1,4 @@
-{ lib, ... }: {
+{lib, ...}: {
   services.technitium-dns-server = {
     enable = true;
     openFirewall = true;
@@ -17,7 +17,7 @@
   homelab.dns.hosts.dns = 5380;
 
   networking.firewall.interfaces."tailscale0" = {
-    allowedUDPPorts = [ 53 ];
-    allowedTCPPorts = [ 53 ];
+    allowedUDPPorts = [53];
+    allowedTCPPorts = [53];
   };
 }

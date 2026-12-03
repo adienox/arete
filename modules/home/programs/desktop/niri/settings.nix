@@ -3,24 +3,24 @@
   lib,
   hostname,
   ...
-}:
-let
+}: let
   mkDhi = extra: {
-    output = {
-      _args = [ "PNP(DHI) DHI-LM27-E331 0x00000001" ];
-      scale = 1;
-      transform = "normal";
-      mode = "2560x1440@144.002000";
-      variable-refresh-rate = { };
-    }
-    // extra;
+    output =
+      {
+        _args = ["PNP(DHI) DHI-LM27-E331 0x00000001"];
+        scale = 1;
+        transform = "normal";
+        mode = "2560x1440@144.002000";
+        variable-refresh-rate = {};
+      }
+      // extra;
   };
 
   outputsByHost = {
     axiom = [
       {
         output = {
-          _args = [ "eDP-1" ];
+          _args = ["eDP-1"];
           scale = 1.5;
           transform = "normal";
           mode = "2880x1920@120.000";
@@ -28,11 +28,11 @@ let
             x = 0;
             y = 0;
           };
-          focus-at-startup = { };
+          focus-at-startup = {};
         };
       }
       (mkDhi {
-        focus-at-startup = { };
+        focus-at-startup = {};
         position._props = {
           x = 2880;
           y = 0;
@@ -42,7 +42,7 @@ let
 
     anomaly = [
       (mkDhi {
-        focus-at-startup = { };
+        focus-at-startup = {};
         position._props = {
           x = 1920;
           y = 0;
@@ -50,7 +50,7 @@ let
       })
       {
         output = {
-          _args = [ "eDP-1" ];
+          _args = ["eDP-1"];
           scale = 1;
           transform = "normal";
           position._props = {
@@ -62,7 +62,7 @@ let
       }
       {
         output = {
-          _args = [ "eDP-2" ];
+          _args = ["eDP-2"];
           scale = 1;
           transform = "normal";
           position._props = {
@@ -74,23 +74,23 @@ let
       }
     ];
   };
-in
-{
+in {
   wayland.windowManager.niri.settings = {
     screenshot-path = "${config.xdg.userDirs.pictures}/Screenshots/%Y-%m-%d %H-%M-%S.png";
 
     cursor = {
       xcursor-theme = "Bibata-Modern-Ice";
       xcursor-size = 24;
-      hide-when-typing = { };
+      hide-when-typing = {};
     };
 
-    debug = {
-      honor-xdg-activation-with-invalid-serial = { };
-    }
-    // lib.optionalAttrs (hostname == "anomaly") {
-      render-drm-device = "/dev/dri/nvidia-dgpu";
-    };
+    debug =
+      {
+        honor-xdg-activation-with-invalid-serial = {};
+      }
+      // lib.optionalAttrs (hostname == "anomaly") {
+        render-drm-device = "/dev/dri/nvidia-dgpu";
+      };
 
     blur = {
       passes = 3;
@@ -116,15 +116,15 @@ in
 
       touchpad = {
         # tap = { };
-        dwt = { };
-        drag-lock = { };
-        natural-scroll = { };
+        dwt = {};
+        drag-lock = {};
+        natural-scroll = {};
       };
 
-      mouse.natural-scroll = { };
+      mouse.natural-scroll = {};
 
       focus-follows-mouse._props.max-scroll-amount = "95%";
-      disable-power-key-handling = { };
+      disable-power-key-handling = {};
     };
 
     layout = {
@@ -137,11 +137,11 @@ in
         bottom = 0;
       };
 
-      focus-ring.off = { };
-      border.off = { };
+      focus-ring.off = {};
+      border.off = {};
 
       shadow = {
-        on = { };
+        on = {};
 
         offset._props = {
           x = 0;
@@ -157,45 +157,45 @@ in
       default-column-width.proportion = 0.500000;
 
       preset-column-widths._children = [
-        { proportion = 0.333330; }
-        { proportion = 0.500000; }
-        { proportion = 0.666670; }
+        {proportion = 0.333330;}
+        {proportion = 0.500000;}
+        {proportion = 0.666670;}
       ];
 
       center-focused-column = "never";
     };
 
-    prefer-no-csd = { };
+    prefer-no-csd = {};
 
-    hotkey-overlay.skip-at-startup = { };
+    hotkey-overlay.skip-at-startup = {};
 
     _children =
-      (outputsByHost.${hostname} or [ ])
+      (outputsByHost.${hostname} or [])
       ++ [
         {
           workspace = {
-            _args = [ "web" ];
+            _args = ["web"];
             open-on-output = "HDMI-A-1";
           };
         }
 
         {
           workspace = {
-            _args = [ "editor" ];
+            _args = ["editor"];
             open-on-output = "HDMI-A-1";
           };
         }
 
         {
           workspace = {
-            _args = [ "media" ];
+            _args = ["media"];
             _children = [
-              { open-on-output = "eDP-1"; }
+              {open-on-output = "eDP-1";}
             ];
           };
         }
       ]
       ++ (import ./rules.nix)
-      ++ (import ./includes.nix { inherit config; });
+      ++ (import ./includes.nix {inherit config;});
   };
 }

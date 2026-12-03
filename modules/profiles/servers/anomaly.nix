@@ -3,8 +3,7 @@
   config,
   vars,
   ...
-}:
-let
+}: let
   homelab = [
     "caddy"
     "redlib"
@@ -27,11 +26,10 @@ let
     "forgejo"
     "minuspod"
   ];
-in
-{
+in {
   imports = [
     ./cache-builder.nix
-    (import ../../homelab { inherit homelab vars; })
+    (import ../../homelab {inherit homelab vars;})
   ];
 
   environment.systemPackages = with pkgs; [
@@ -40,8 +38,8 @@ in
   ];
 
   systemd.services.battery-conservation = {
-    wantedBy = [ "multi-user.target" ];
-    after = [ "systemd-modules-load.service" ];
+    wantedBy = ["multi-user.target"];
+    after = ["systemd-modules-load.service"];
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
@@ -59,7 +57,7 @@ in
   };
 
   sops.secrets."anomaly/arete-deploy".owner = "cache-builder";
-  sops.secrets."anomaly/harmonia" = { };
+  sops.secrets."anomaly/harmonia" = {};
 
   security.pam.sshAgentAuth.enable = true;
   security.pam.services.sudo.sshAgentAuth = true;

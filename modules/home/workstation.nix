@@ -3,12 +3,10 @@
   helpers,
   vars,
   ...
-}:
-let
+}: let
   homeFiles = vars.paths.homeFiles;
   scripts = vars.paths.scripts;
-in
-{
+in {
   imports = [
     ./programs
     ./secrets.nix

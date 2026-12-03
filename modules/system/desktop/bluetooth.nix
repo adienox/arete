@@ -2,8 +2,7 @@
   pkgs,
   lib,
   ...
-}:
-let
+}: let
   timeoutMinutes = 3;
 
   script = pkgs.writeShellApplication {
@@ -43,9 +42,8 @@ let
       done
     '';
   };
-in
-{
-  imports = [ ./bluetooth-restore.nix ];
+in {
+  imports = [./bluetooth-restore.nix];
 
   hardware.bluetooth.enable = true;
 
@@ -64,9 +62,9 @@ in
 
   systemd.services.bluetooth-autooff = {
     description = "Power off Bluetooth when idle";
-    wantedBy = [ "multi-user.target" ];
-    after = [ "bluetooth.service" ];
-    wants = [ "bluetooth.service" ];
+    wantedBy = ["multi-user.target"];
+    after = ["bluetooth.service"];
+    wants = ["bluetooth.service"];
     serviceConfig = {
       ExecStart = lib.getExe script;
       Restart = "on-failure";

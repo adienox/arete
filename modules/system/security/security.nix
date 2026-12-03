@@ -1,8 +1,4 @@
-{
-  pkgs,
-  ...
-}:
-{
+{pkgs, ...}: {
   # Security tweaks borrowed from @hlissner
   boot.kernel.sysctl = {
     # The Magic SysRq key is a key combo that allows users connected to the
@@ -45,7 +41,7 @@
     "net.core.default_qdisc" = "cake";
   };
 
-  boot.kernelModules = [ "tcp_bbr" ];
+  boot.kernelModules = ["tcp_bbr"];
 
   # needed to make gnome3 pinentry work
   # services.dbus.packages = [ pkgs.gcr ];
@@ -57,5 +53,4 @@
 
     rtkit.enable = true;
   };
-
 }

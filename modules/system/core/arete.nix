@@ -1,7 +1,11 @@
 # Exposes arete-level metadata as read-only NixOS options so tooling
 # (e.g. scripts/install.sh) can query it without poking at _module.args.
-{ lib, role, vars, ... }:
 {
+  lib,
+  role,
+  vars,
+  ...
+}: {
   options.arete = {
     role = lib.mkOption {
       type = lib.types.str;

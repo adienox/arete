@@ -3,8 +3,7 @@
   config,
   role,
   ...
-}:
-{
+}: {
   programs.ghostty = {
     enable = role == "workstation";
     systemd.enable = true;
@@ -14,7 +13,10 @@
         vars.fonts.monospace
         vars.fonts.emoji
       ];
-      theme = if config.programs.dank-material-shell.enable or false then "dankcolors" else "dark modern";
+      theme =
+        if config.programs.dank-material-shell.enable or false
+        then "dankcolors"
+        else "dark modern";
       cursor-style = "bar";
       cursor-style-blink = true;
       quit-after-last-window-closed = false;

@@ -1,14 +1,14 @@
-{ config, ... }: {
+{config, ...}: {
   virtualisation.quadlet.containers.redlib = {
     autoStart = true;
     containerConfig = {
       image = "ghcr.io/nachtalb/redlib:latest";
-      publishPorts = [ "9090:8080" ];
+      publishPorts = ["9090:8080"];
       user = "nobody";
 
       readOnly = true;
       noNewPrivileges = true;
-      dropCapabilities = [ "all" ];
+      dropCapabilities = ["all"];
 
       volumes = [
         "${config.sops.secrets."containers/redlib".path}:/cookie:ro"
@@ -62,7 +62,7 @@
   sops.secrets."containers/redlib" = {
     owner = "nobody";
     mode = "0400";
-    restartUnits = [ "redlib.service" ];
+    restartUnits = ["redlib.service"];
   };
 
   homelab.dns.hosts.redlib = 9090;

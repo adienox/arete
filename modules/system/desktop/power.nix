@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{pkgs, ...}: {
   services = {
     upower.enable = true;
     udisks2.enable = true;
@@ -6,7 +6,7 @@
     tlp.enable = false;
   };
   powerManagement.powertop.enable = true;
-  environment.systemPackages = [ pkgs.powertop ];
+  environment.systemPackages = [pkgs.powertop];
   services.auto-cpufreq = {
     enable = false;
 

@@ -1,5 +1,4 @@
-{ vars, ... }:
-{
+{vars, ...}: {
   services.displayManager = {
     dux-greeter = {
       enable = true;

@@ -7,8 +7,7 @@
   inputs,
   lib,
   ...
-}:
-{
+}: {
   imports = [
     inputs.nixos-hardware.nixosModules.lenovo-legion-15arh05h
   ];

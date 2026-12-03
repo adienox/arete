@@ -1,5 +1,8 @@
-{ config, vars, ... }:
 {
+  config,
+  vars,
+  ...
+}: {
   services.karakeep = {
     enable = true;
 
@@ -23,7 +26,7 @@
     environmentFile = config.sops.templates."karakeep.env".path;
   };
 
-  sops.secrets."homelab/karakeep/ai-key" = { };
+  sops.secrets."homelab/karakeep/ai-key" = {};
 
   sops.templates."karakeep.env" = {
     content = ''

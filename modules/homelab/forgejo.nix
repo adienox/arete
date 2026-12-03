@@ -1,5 +1,4 @@
-{ vars, ... }:
-{
+{vars, ...}: {
   services.forgejo = {
     enable = true;
 

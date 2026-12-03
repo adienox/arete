@@ -4,13 +4,12 @@
   pkgs,
   vars,
   ...
-}:
-let
+}: let
   inherit (config.virtualisation.quadlet) networks;
 
   common = {
     autoStart = true;
-    containerConfig.networks = [ networks.piped.ref ];
+    containerConfig.networks = [networks.piped.ref];
     serviceConfig = {
       Restart = "always";
       TimeoutStartSec = "120";
@@ -22,10 +21,9 @@ let
     sed -i "s#https://pipedapi.kavin.rocks#$API_URL#g; s#pipedapi.kavin.rocks#$BACKEND_HOSTNAME#g" /usr/share/nginx/html/assets/*
     exec /docker-entrypoint.sh nginx -g "daemon off;"
   '';
-in
-{
+in {
   virtualisation.quadlet = {
-    networks.piped = { };
+    networks.piped = {};
 
     containers = {
       piped-postgres = lib.mkMerge [
@@ -33,13 +31,13 @@ in
         {
           containerConfig = {
             image = "docker.io/library/postgres:16-alpine";
-            networkAliases = [ "postgres" ];
+            networkAliases = ["postgres"];
             environments = {
               POSTGRES_DB = "piped";
               POSTGRES_USER = "piped";
             };
-            environmentFiles = [ config.sops.templates."piped-postgres.env".path ];
-            volumes = [ "/var/lib/piped/postgres:/var/lib/postgresql/data" ];
+            environmentFiles = [config.sops.templates."piped-postgres.env".path];
+            volumes = ["/var/lib/piped/postgres:/var/lib/postgresql/data"];
           };
         }
       ];
@@ -49,7 +47,7 @@ in
         {
           containerConfig = {
             image = "ghcr.io/spendable1569/piped-backend:beta";
-            publishPorts = [ "8081:8080" ];
+            publishPorts = ["8081:8080"];
             volumes = [
               "${config.sops.templates."piped-config.properties".path}:/app/config.properties:ro"
             ];
@@ -59,8 +57,8 @@ in
             };
           };
           unitConfig = {
-            Requires = [ "piped-postgres.service" ];
-            After = [ "piped-postgres.service" ];
+            Requires = ["piped-postgres.service"];
+            After = ["piped-postgres.service"];
           };
         }
       ];
@@ -70,7 +68,7 @@ in
         {
           containerConfig = {
             image = "docker.io/1337kavin/piped-proxy:latest";
-            publishPorts = [ "8082:8080" ];
+            publishPorts = ["8082:8080"];
           };
         }
       ];
@@ -80,10 +78,10 @@ in
         {
           containerConfig = {
             image = "docker.io/1337kavin/piped-frontend:latest";
-            publishPorts = [ "8080:80" ];
-            addCapabilities = [ "NET_BIND_SERVICE" ];
+            publishPorts = ["8080:80"];
+            addCapabilities = ["NET_BIND_SERVICE"];
             entrypoint = "/entrypoint.sh";
-            volumes = [ "${frontendEntrypoint}:/entrypoint.sh:ro" ];
+            volumes = ["${frontendEntrypoint}:/entrypoint.sh:ro"];
             environments = {
               API_URL = "https://piped-api.${vars.domain}";
               BACKEND_HOSTNAME = "piped-api.${vars.domain}";
@@ -95,14 +93,14 @@ in
     };
   };
 
-  sops.secrets."containers/piped-postgres" = { };
+  sops.secrets."containers/piped-postgres" = {};
 
   sops.templates."piped-postgres.env".content = ''
     POSTGRES_PASSWORD=${config.sops.placeholder."containers/piped-postgres"}
   '';
 
   sops.templates."piped-config.properties" = {
-    restartUnits = [ "piped-backend.service" ];
+    restartUnits = ["piped-backend.service"];
     content = ''
       PORT:8080
       HTTP_WORKERS: 2
@@ -121,7 +119,7 @@ in
     '';
   };
 
-  systemd.tmpfiles.rules = [ "d /var/lib/piped/postgres 0755 root root -" ];
+  systemd.tmpfiles.rules = ["d /var/lib/piped/postgres 0755 root root -"];
 
   homelab.dns.hosts = {
     piped = 8080;

@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-let
+{pkgs, ...}: let
   youtube-icon = pkgs.fetchurl {
     url = "https://www.youtube.com/s/desktop/dbf5c200/img/favicon_144x144.png";
     hash = "sha256-lQ5gbLyoWCH7cgoYcy+WlFDjHGbxwB8Xz0G7AZnr9vI=";
@@ -12,8 +11,7 @@ let
     url = "https://redlib.catsarch.com/favicon.ico";
     hash = "sha256-eWK5e8eqm0Rph3wgcA5Kt5Xr0aWNHgjiK3tofjsXQwY=";
   };
-in
-{
+in {
   programs.zen-browser.profiles.default.search = {
     force = true;
     default = "brave";
@@ -39,7 +37,7 @@ in
           }
         ];
         icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
-        definedAliases = [ "np" ];
+        definedAliases = ["np"];
       };
       home-manager = {
         name = "Home Manager";
@@ -55,7 +53,7 @@ in
           }
         ];
         icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
-        definedAliases = [ "hm" ];
+        definedAliases = ["hm"];
       };
       github = {
         name = "GitHub Search";
@@ -70,7 +68,7 @@ in
             ];
           }
         ];
-        definedAliases = [ "gs" ];
+        definedAliases = ["gs"];
       };
       youtube = {
         name = "YouTube";
@@ -87,7 +85,7 @@ in
         ];
 
         icon = youtube-icon;
-        definedAliases = [ "yt" ];
+        definedAliases = ["yt"];
       };
       brave = {
         name = "Brave";
@@ -104,7 +102,7 @@ in
         ];
 
         icon = brave-icon;
-        definedAliases = [ "bb" ];
+        definedAliases = ["bb"];
       };
 
       subreddit = {
@@ -114,7 +112,7 @@ in
           }
         ];
         icon = redlib-icon;
-        definedAliases = [ "rr" ];
+        definedAliases = ["rr"];
       };
 
       reddit = {
@@ -130,7 +128,7 @@ in
           }
         ];
         icon = redlib-icon;
-        definedAliases = [ "rs" ];
+        definedAliases = ["rs"];
       };
       google.metaData.alias = "gg";
     };

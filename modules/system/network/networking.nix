@@ -1,5 +1,4 @@
-{ hostname, ... }:
-{
+{hostname, ...}: {
   services.resolved.enable = true;
 
   services.avahi = {

@@ -1,4 +1,4 @@
-{ config, ... }: {
+{config, ...}: {
   services.searx = {
     enable = true;
     settings = {
@@ -9,13 +9,13 @@
     environmentFile = config.sops.templates."searx.env".path;
   };
 
-  sops.secrets."homelab/searx-secret-key" = { };
+  sops.secrets."homelab/searx-secret-key" = {};
 
   sops.templates."searx.env" = {
     content = ''
       SEARX_SECRET_KEY=${config.sops.placeholder."homelab/searx-secret-key"}
     '';
-    restartUnits = [ "searx.service" ];
+    restartUnits = ["searx.service"];
   };
 
   homelab.dns.hosts.search = config.services.searx.settings.server.port;

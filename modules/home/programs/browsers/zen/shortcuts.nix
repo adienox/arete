@@ -66,3 +66,4 @@
 #
 # Use this command:
 # jq -c '.shortcuts[] | {id, key, keycode, action}' ~/.config/zen/default/zen-keyboard-shortcuts.json | fzf
+

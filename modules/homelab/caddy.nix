@@ -1,4 +1,4 @@
-{ ... }: {
+{...}: {
   services.caddy = {
     enable = true;
     email = "adwait@adhk.dev";

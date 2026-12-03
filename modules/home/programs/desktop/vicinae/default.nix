@@ -4,8 +4,7 @@
   config,
   helpers,
   ...
-}:
-{
+}: {
   home.packages = with pkgs; [
     pulseaudio
     libsecret
@@ -17,8 +16,8 @@
   ];
 
   sops.secrets = {
-    "services/homeassistant" = { };
-    "services/freshrss" = { };
+    "services/homeassistant" = {};
+    "services/freshrss" = {};
   };
 
   programs.vicinae = {
@@ -50,20 +49,24 @@
         };
       };
 
-      theme =
-        let
-          dms = config.programs.dank-material-shell.enable or false;
-        in
-        {
-          dark = {
-            name = if dms then "matugen" else "vicinae-dark";
-            icon_theme = "Papirus";
-          };
-          light = {
-            name = if dms then "matugen" else "vicinae-light";
-            icon_theme = "Papirus";
-          };
+      theme = let
+        dms = config.programs.dank-material-shell.enable or false;
+      in {
+        dark = {
+          name =
+            if dms
+            then "matugen"
+            else "vicinae-dark";
+          icon_theme = "Papirus";
         };
+        light = {
+          name =
+            if dms
+            then "matugen"
+            else "vicinae-light";
+          icon_theme = "Papirus";
+        };
+      };
 
       launcher_window = {
         opacity = 0.7;

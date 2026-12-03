@@ -3,10 +3,9 @@
   config,
   helpers,
   ...
-}:
-{
+}: {
   programs.rbw.enable = true;
-  sops.secrets."ids/bitwarden" = { };
+  sops.secrets."ids/bitwarden" = {};
 
   sops.templates."rbw-config.json".content = builtins.toJSON {
     email = config.sops.placeholder."ids/bitwarden";

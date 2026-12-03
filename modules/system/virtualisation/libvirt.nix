@@ -1,9 +1,8 @@
 # Desktop virtualization: workstation-only, imported from the workstation tree.
-{ vars, ... }:
-{
+{vars, ...}: {
   virtualisation.libvirtd.enable = true;
   programs.virt-manager.enable = true;
-  users.users.${vars.user}.extraGroups = [ "libvirtd" ];
+  users.users.${vars.user}.extraGroups = ["libvirtd"];
 
   virtualisation.vmVariant = {
     virtualisation.memorySize = 4096;

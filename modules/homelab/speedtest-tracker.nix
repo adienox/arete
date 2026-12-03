@@ -1,9 +1,11 @@
-{ config, vars, ... }:
-let
+{
+  config,
+  vars,
+  ...
+}: let
   cfg = config.services.speedtest-tracker;
   domain = "http://speedtest.${vars.domain}";
-in
-{
+in {
   services.speedtest-tracker = {
     enable = true;
     virtualHost = domain;
@@ -18,7 +20,7 @@ in
 
   sops.secrets."homelab/speedtest" = {
     owner = "speedtest-tracker";
-    restartUnits = [ "speedtest-tracker.service" ];
+    restartUnits = ["speedtest-tracker.service"];
   };
 
   homelab.dns.hosts.speedtest.extraConfig = ''

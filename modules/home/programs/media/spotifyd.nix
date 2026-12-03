@@ -1,4 +1,4 @@
-{ hostname, ... }: {
+{hostname, ...}: {
   services.spotifyd = {
     enable = true;
     settings = {

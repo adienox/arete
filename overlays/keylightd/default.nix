@@ -3,7 +3,6 @@
   rustPlatform,
   fetchFromGitHub,
 }:
-
 rustPlatform.buildRustPackage {
   pname = "keylightd";
   version = "1.1.0";
@@ -25,7 +24,7 @@ rustPlatform.buildRustPackage {
     description = "Keyboard backlight daemon for Framework laptops";
     homepage = "https://github.com/jonas-schievink/keylightd";
     license = lib.licenses._0bsd;
-    platforms = [ "x86_64-linux" ];
+    platforms = ["x86_64-linux"];
     mainProgram = "keylightd";
   };
 }

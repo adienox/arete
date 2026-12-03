@@ -4,8 +4,7 @@
   lib,
   vars,
   ...
-}:
-{
+}: {
   gtk = {
     enable = true;
 
@@ -25,21 +24,19 @@
       package = lib.mkForce pkgs.adw-gtk3;
     };
 
-    gtk3.bookmarks =
-      let
-        userDirs = config.xdg.userDirs;
-      in
-      [
-        "file://${userDirs.documents}"
-        "file://${userDirs.projects}"
-        "file://${userDirs.extraConfig.TAILDROP}"
-        "file://${userDirs.download}"
-        "file://${userDirs.extraConfig.SCREENSHOTS}"
-        "file://${userDirs.videos}/Recordings"
-        "sftp://impel${vars.home} Impel"
-        "sftp://hawk/data/data/com.termux/files/home/storage/shared Hawk"
-        "sftp://kindle/mnt/us/koreader Kindle"
-      ];
+    gtk3.bookmarks = let
+      userDirs = config.xdg.userDirs;
+    in [
+      "file://${userDirs.documents}"
+      "file://${userDirs.projects}"
+      "file://${userDirs.extraConfig.TAILDROP}"
+      "file://${userDirs.download}"
+      "file://${userDirs.extraConfig.SCREENSHOTS}"
+      "file://${userDirs.videos}/Recordings"
+      "sftp://impel${vars.home} Impel"
+      "sftp://hawk/data/data/com.termux/files/home/storage/shared Hawk"
+      "sftp://kindle/mnt/us/koreader Kindle"
+    ];
 
     gtk3.theme = {
       name = lib.mkForce "adw-gtk3";

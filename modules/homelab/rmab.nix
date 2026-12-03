@@ -1,10 +1,12 @@
-{ config, vars, ... }:
-let
+{
+  config,
+  vars,
+  ...
+}: let
   dataDir = "/var/lib/readmeabook";
   uid = config.users.users.readmeabook.uid;
   gid = config.users.groups.media.gid;
-in
-{
+in {
   users.groups.media.gid = 2000;
 
   users.users.readmeabook = {
@@ -15,7 +17,7 @@ in
   };
 
   # Audiobookshelf reads/writes the library through the shared group
-  users.users.audiobookshelf.extraGroups = [ "media" ];
+  users.users.audiobookshelf.extraGroups = ["media"];
 
   systemd.tmpfiles.rules = [
     "d ${dataDir}           0755 root root - -"
@@ -37,7 +39,7 @@ in
       name = "readmeabook";
       image = "ghcr.io/kikootwo/readmeabook:latest";
       # autoUpdate = "registry"; # needs podman-auto-update.timer enabled
-      publishPorts = [ "3030:3030" ];
+      publishPorts = ["3030:3030"];
 
       volumes = [
         "${dataDir}/config:/app/config"

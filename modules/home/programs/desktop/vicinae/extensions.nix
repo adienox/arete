@@ -1,13 +1,14 @@
-{ pkgs, inputs, ... }:
-let
+{
+  pkgs,
+  inputs,
+  ...
+}: let
   system = pkgs.stdenv.hostPlatform.system;
   extensions = inputs.vicinae-extensions.packages.${system};
   mkRayCastExtension = inputs.vicinae.lib.${system}.mkRayCastExtension;
   mkExtension = inputs.vicinae.lib.${system}.mkVicinaeExtension;
-in
-{
-  programs.vicinae.extensions =
-    with extensions;
+in {
+  programs.vicinae.extensions = with extensions;
     [
       bitwarden
       nix
@@ -22,16 +23,17 @@ in
         raycastRev = "3c654737b0d566d3103fcdf72221a9f34664bdf2";
         adienoxRev = "135f66622f400fd17014554cf1f5b39ca940add3";
 
-        mkRayCastExt =
-          { name, hash }:
+        mkRayCastExt = {
+          name,
+          hash,
+        }:
           mkRayCastExtension {
             inherit name;
             rev = raycastRev;
             sha256 = hash;
           };
 
-        mkAdienoxExt =
-          { name }:
+        mkAdienoxExt = {name}:
           mkExtension {
             inherit name;
             version = "0.0.1";
@@ -44,8 +46,7 @@ in
               }
               + "/${name}";
           };
-      in
-      [
+      in [
         (mkRayCastExt {
           name = "spotify-player";
           hash = "sha256-V/CY8/0IHb38JmQhzLuRa6AHnnRk8O9G0zVBv9W/tiw=";
@@ -58,9 +59,9 @@ in
           name = "freshrss";
           hash = "sha256-vKT6G0QcP5/A/jKPS803uCTPWwgvDNwS1+g5oAqGn+0=";
         })
-        (mkAdienoxExt { name = "fmhy"; })
-        (mkAdienoxExt { name = "home-assistant"; })
-        (mkAdienoxExt { name = "org-todos"; })
+        (mkAdienoxExt {name = "fmhy";})
+        (mkAdienoxExt {name = "home-assistant";})
+        (mkAdienoxExt {name = "org-todos";})
       ]
     );
 }

@@ -3,8 +3,7 @@
   config,
   vars,
   ...
-}:
-{
+}: {
   nix = {
     channel.enable = false;
     settings = {
@@ -49,7 +48,7 @@
       fd
       socat
     ];
-    pathsToLink = [ "/share/applications" ];
+    pathsToLink = ["/share/applications"];
     localBinInPath = true;
   };
 

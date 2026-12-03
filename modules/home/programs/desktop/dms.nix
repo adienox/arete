@@ -4,8 +4,7 @@
   helpers,
   vars,
   ...
-}:
-let
+}: let
   dms-wallpaper-selector = pkgs.makeDesktopItem {
     icon = "preferences-desktop-wallpaper";
     name = "wallpaper-selector";
@@ -41,8 +40,7 @@ let
     desktopName = "Toggle DND";
     terminal = false;
   };
-in
-{
+in {
   imports = [
     inputs.dms.homeModules.dank-material-shell
     inputs.dms-plugin.nixosModules.default
@@ -59,8 +57,8 @@ in
   ];
 
   sops.secrets = {
-    "dms/open-router" = { };
-    "dms/sparky" = { };
+    "dms/open-router" = {};
+    "dms/sparky" = {};
   };
 
   programs.dank-material-shell = {
@@ -91,7 +89,7 @@ in
   # *after* the CSS has been generated, forcing running GTK4 apps to reload with
   # the new colors. Chromium/Electron can latch the wrong mode with this, so drop
   # the env var if a browser misbehaves.
-  systemd.user.services.dms.Service.Environment = [ "DMS_ENABLE_GTK_REFRESH=1" ];
+  systemd.user.services.dms.Service.Environment = ["DMS_ENABLE_GTK_REFRESH=1"];
 
   home.file = helpers.mkSymlinkedFiles [
     {

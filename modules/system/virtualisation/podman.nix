@@ -3,8 +3,7 @@
   vars,
   inputs,
   ...
-}:
-{
+}: {
   imports = [
     inputs.quadlet-nix.nixosModules.quadlet
   ];
@@ -40,5 +39,5 @@
     autoSubUidGidRange = true;
   };
 
-  environment.systemPackages = with pkgs; [ podman-compose ];
+  environment.systemPackages = with pkgs; [podman-compose];
 }

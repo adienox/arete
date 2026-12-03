@@ -1,9 +1,4 @@
-{
-  pkgs,
-  ...
-}:
-{
-
+{pkgs, ...}: {
   hardware = {
     # Make sure opengl is enabled
     graphics = {

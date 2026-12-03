@@ -1,21 +1,21 @@
 {
   nixpkgs,
   inputs,
-}:
-let
+}: let
   vars = import ./variables.nix;
 
   profilesDir = ../modules/profiles;
 
   # Role -> directory under modules/profiles/. Unknown roles are used
   # as-is, so custom top-level profile directories keep working.
-  roleDir =
-    role:
+  roleDir = role:
     {
       workstation = "workstations";
       server = "servers";
     }
-    .${role} or role;
+    .${
+      role
+    } or role;
 
   # Hardware config resolution order:
   #   1. explicit `hardware = ./path` passed to mkHost
@@ -25,18 +25,16 @@ let
   # scripts/install.sh guarantees (2) exists before evaluating the flake by
   # generating it on the target machine when the repo doesn't have it. The
   # /etc/nixos fallback is only for bootstrapping from a live NixOS system.
-  findHardwareConfig =
-    hostname: hardware:
-    let
-      repoHw = ../hosts/${hostname}/hardware.nix;
-      etcHw = /etc/nixos/hardware-configuration.nix;
-    in
-    if hardware != null then
-      hardware
-    else if builtins.pathExists repoHw then
-      repoHw
-    else if builtins.pathExists etcHw then
-      etcHw
+  findHardwareConfig = hostname: hardware: let
+    repoHw = ../hosts/${hostname}/hardware.nix;
+    etcHw = /etc/nixos/hardware-configuration.nix;
+  in
+    if hardware != null
+    then hardware
+    else if builtins.pathExists repoHw
+    then repoHw
+    else if builtins.pathExists etcHw
+    then etcHw
     else
       throw ''
         No hardware-configuration.nix found for host "${hostname}".
@@ -48,16 +46,14 @@ let
 
   # A profile can be either <name>.nix or <name>/default.nix, so both flat
   # profiles and grouped directories work.
-  resolveProfile =
-    name:
-    let
-      file = profilesDir + "/${name}.nix";
-      dir = profilesDir + "/${name}/default.nix";
-    in
-    if builtins.pathExists file then
-      file
-    else if builtins.pathExists dir then
-      dir
+  resolveProfile = name: let
+    file = profilesDir + "/${name}.nix";
+    dir = profilesDir + "/${name}/default.nix";
+  in
+    if builtins.pathExists file
+    then file
+    else if builtins.pathExists dir
+    then dir
     else
       throw ''
         No NixOS profile named "${name}".
@@ -66,49 +62,50 @@ let
           - ${toString dir}
       '';
 in
-{
-  hostname,
-  system ? "x86_64-linux",
-  # Base role profile. Selects modules/profiles/<roleDir>/default.nix.
-  role ? "workstation",
-  # Extra profiles layered on top (relative to modules/profiles/),
-  # e.g. profiles = [ "desktop" "nvidia" ].
-  profiles ? [ ],
-  # Optional explicit hardware config path (see findHardwareConfig).
-  hardware ? null,
-}:
-let
-  hwPath = findHardwareConfig hostname hardware;
+  {
+    hostname,
+    system ? "x86_64-linux",
+    # Base role profile. Selects modules/profiles/<roleDir>/default.nix.
+    role ? "workstation",
+    # Extra profiles layered on top (relative to modules/profiles/),
+    # e.g. profiles = [ "desktop" "nvidia" ].
+    profiles ? [],
+    # Optional explicit hardware config path (see findHardwareConfig).
+    hardware ? null,
+  }: let
+    hwPath = findHardwareConfig hostname hardware;
 
-  roleProfileDir = roleDir role;
-  baseProfile = resolveProfile roleProfileDir;
+    roleProfileDir = roleDir role;
+    baseProfile = resolveProfile roleProfileDir;
 
-  # Per-machine profile, automatically applied when present:
-  #   modules/profiles/<roleDir>/<hostname>.nix
-  hostProfile = profilesDir + "/${roleProfileDir}/${hostname}.nix";
+    # Per-machine profile, automatically applied when present:
+    #   modules/profiles/<roleDir>/<hostname>.nix
+    hostProfile = profilesDir + "/${roleProfileDir}/${hostname}.nix";
 
-  profilePaths =
-    [ baseProfile ]
-    ++ nixpkgs.lib.optional (builtins.pathExists hostProfile) hostProfile
-    ++ map resolveProfile profiles;
-in
-nixpkgs.lib.nixosSystem {
-  inherit system;
-  specialArgs = {
-    inherit
-      inputs
-      vars
-      hostname
-      role
-      profiles
-      ;
-  };
-  modules = [
-    inputs.disko.nixosModules.disko
-    inputs.sops-nix.nixosModules.sops
+    profilePaths =
+      [baseProfile]
+      ++ nixpkgs.lib.optional (builtins.pathExists hostProfile) hostProfile
+      ++ map resolveProfile profiles;
+  in
+    nixpkgs.lib.nixosSystem {
+      inherit system;
+      specialArgs = {
+        inherit
+          inputs
+          vars
+          hostname
+          role
+          profiles
+          ;
+      };
+      modules =
+        [
+          inputs.disko.nixosModules.disko
+          inputs.sops-nix.nixosModules.sops
 
-    ../hosts/${hostname}/disko.nix
-    hwPath
-    ./helpers-module.nix
-  ] ++ profilePaths;
-}
+          ../hosts/${hostname}/disko.nix
+          hwPath
+          ./helpers-module.nix
+        ]
+        ++ profilePaths;
+    }

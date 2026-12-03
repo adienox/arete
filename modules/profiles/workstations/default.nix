@@ -5,8 +5,7 @@
   vars,
   role,
   ...
-}:
-{
+}: {
   imports = [
     ./system.nix
     ../desktop.nix
@@ -14,14 +13,14 @@
     inputs.vicinae.nixosModules.default
   ];
 
-  environment.systemPackages = [ pkgs.nautilus ];
+  environment.systemPackages = [pkgs.nautilus];
 
   security.pam.services.${vars.user}.enableGnomeKeyring = true;
 
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    extraSpecialArgs = { inherit inputs hostname vars role; };
+    extraSpecialArgs = {inherit inputs hostname vars role;};
 
     backupCommand = pkgs.writeShellScript "hm-backup" ''
       file="$1"

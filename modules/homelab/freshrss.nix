@@ -3,12 +3,10 @@
   config,
   vars,
   ...
-}:
-let
+}: let
   buildExt = pkgs.freshrss-extensions.buildFreshRssExtension;
   host = "rss.${vars.domain}";
-in
-{
+in {
   services.freshrss = {
     enable = true;
     baseUrl = "https://${host}";
@@ -49,7 +47,7 @@ in
     mode = "0400";
   };
 
-  homelab.dns.hosts.rss = { };
+  homelab.dns.hosts.rss = {};
 
   services.caddy.virtualHosts.${host}.extraConfig = config.homelab.dns.caddy.tls;
 

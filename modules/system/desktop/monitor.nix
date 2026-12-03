@@ -1,5 +1,8 @@
-{ pkgs, vars, ... }:
 {
+  pkgs,
+  vars,
+  ...
+}: {
   services.udev.extraRules = ''
     SUBSYSTEM=="i2c-dev", ACTION=="add",\
       ATTR{name}=="NVIDIA i2c adapter*",\
@@ -27,8 +30,8 @@
     serviceConfig.Type = "oneshot";
   };
 
-  environment.systemPackages = [ pkgs.ddcutil ];
+  environment.systemPackages = [pkgs.ddcutil];
 
   hardware.i2c.enable = true;
-  users.users.${vars.user}.extraGroups = [ "i2c" ];
+  users.users.${vars.user}.extraGroups = ["i2c"];
 }

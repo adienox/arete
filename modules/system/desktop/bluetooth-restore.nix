@@ -1,9 +1,4 @@
-{
-  pkgs,
-  ...
-}:
-
-let
+{pkgs, ...}: let
   stateFile = "/run/bluetooth-resume-devices";
 
   saveScript = pkgs.writeShellScript "bt-save-connected" ''
@@ -41,14 +36,13 @@ let
 
     rm -f ${stateFile}
   '';
-in
-{
+in {
   hardware.bluetooth.enable = true;
 
   systemd.services.bluetooth-save-before-sleep = {
     description = "Save connected Bluetooth devices before sleep";
-    before = [ "sleep.target" ];
-    wantedBy = [ "sleep.target" ];
+    before = ["sleep.target"];
+    wantedBy = ["sleep.target"];
     serviceConfig = {
       Type = "oneshot";
       ExecStart = saveScript;
@@ -69,7 +63,7 @@ in
       "hybrid-sleep.target"
       "suspend-then-hibernate.target"
     ];
-    requires = [ "bluetooth.service" ];
+    requires = ["bluetooth.service"];
     serviceConfig = {
       Type = "oneshot";
       ExecStart = restoreScript;

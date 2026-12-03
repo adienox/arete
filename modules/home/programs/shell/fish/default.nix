@@ -4,8 +4,7 @@
   helpers,
   lib,
   ...
-}:
-{
+}: {
   programs.fish = {
     enable = true;
     interactiveShellInit = ''
@@ -45,75 +44,75 @@
       #   };
       # }
     ];
-    functions = {
-      mkcd = {
-        description = "Create directory and change to it";
-        body = ''
-          mkdir -pv $argv
-          cd $argv
-        '';
-      };
-      yt-dlp = {
-        description = "yt-dlp with desktop notification on completion";
-        wraps = "yt-dlp";
-        body = ''
-          if ${pkgs.yt-dlp}/bin/yt-dlp $argv
-            ${pkgs.libnotify}/bin/notify-send -a "yt-dlp" "Success" "yt-dlp has finished." --icon=youtube
-          else
-            ${pkgs.libnotify}/bin/notify-send -a "yt-dlp" "Error" "yt-dlp has failed." --icon=error
-          end
-        '';
-      };
-      taildrop = {
-        description = "Send files to another machine via Tailscale";
-        body = ''
-          set -l file $argv[1]
-          set -l target $argv[2]
-          if not set -q target[1]
-            set target hawk
-          end
-          string match -q -- "*:" "$target"; or set targetp "$target:"
-          if ${pkgs.tailscale}/bin/tailscale file cp "$file" "$targetp"
-            ${pkgs.libnotify}/bin/notify-send -a "Taildrop" "Success" "Sent $file to $target" --icon=network-transmit
-          else
-            ${pkgs.libnotify}/bin/notify-send -a "Taildrop" "Error" "Failed to send $file to $target" --icon=error
-          end
-        '';
-      };
-      get-url = {
-        description = "Print the URL tagged on the screenshot's Comment field";
-        body = ''
-          ${pkgs.exiftool}/bin/exiftool -s3 -Comment $argv
-        '';
-      };
-    }
-    // (
-      let
-        dir = "${config.xdg.stateHome}/dtach";
-        dtach = "${pkgs.dtach}/bin/dtach";
-      in
+    functions =
       {
-        ds = {
-          description = "Attach to or create a named dtach session";
+        mkcd = {
+          description = "Create directory and change to it";
           body = ''
-            mkdir -p -m 700 ${dir}
-            set -l sock ${dir}/$argv[1]
-            if test (count $argv) -ge 2
-              ${dtach} -A $sock -r winch $argv[2..-1]
-            else if test -S $sock
-              ${dtach} -a $sock -r winch
+            mkdir -pv $argv
+            cd $argv
+          '';
+        };
+        yt-dlp = {
+          description = "yt-dlp with desktop notification on completion";
+          wraps = "yt-dlp";
+          body = ''
+            if ${pkgs.yt-dlp}/bin/yt-dlp $argv
+              ${pkgs.libnotify}/bin/notify-send -a "yt-dlp" "Success" "yt-dlp has finished." --icon=youtube
             else
-              echo "no session '$argv[1]' (usage: ds NAME COMMAND...)" >&2
-              return 1
+              ${pkgs.libnotify}/bin/notify-send -a "yt-dlp" "Error" "yt-dlp has failed." --icon=error
             end
           '';
         };
-        dsl = {
-          description = "List dtach sessions";
-          body = "ls ${dir}";
+        taildrop = {
+          description = "Send files to another machine via Tailscale";
+          body = ''
+            set -l file $argv[1]
+            set -l target $argv[2]
+            if not set -q target[1]
+              set target hawk
+            end
+            string match -q -- "*:" "$target"; or set targetp "$target:"
+            if ${pkgs.tailscale}/bin/tailscale file cp "$file" "$targetp"
+              ${pkgs.libnotify}/bin/notify-send -a "Taildrop" "Success" "Sent $file to $target" --icon=network-transmit
+            else
+              ${pkgs.libnotify}/bin/notify-send -a "Taildrop" "Error" "Failed to send $file to $target" --icon=error
+            end
+          '';
+        };
+        get-url = {
+          description = "Print the URL tagged on the screenshot's Comment field";
+          body = ''
+            ${pkgs.exiftool}/bin/exiftool -s3 -Comment $argv
+          '';
         };
       }
-    );
+      // (
+        let
+          dir = "${config.xdg.stateHome}/dtach";
+          dtach = "${pkgs.dtach}/bin/dtach";
+        in {
+          ds = {
+            description = "Attach to or create a named dtach session";
+            body = ''
+              mkdir -p -m 700 ${dir}
+              set -l sock ${dir}/$argv[1]
+              if test (count $argv) -ge 2
+                ${dtach} -A $sock -r winch $argv[2..-1]
+              else if test -S $sock
+                ${dtach} -a $sock -r winch
+              else
+                echo "no session '$argv[1]' (usage: ds NAME COMMAND...)" >&2
+                return 1
+              end
+            '';
+          };
+          dsl = {
+            description = "List dtach sessions";
+            body = "ls ${dir}";
+          };
+        }
+      );
 
     completions = {
       ds = "complete -c ds -n '__fish_is_first_arg' -a '(ls ${config.xdg.stateHome}/dtach 2>/dev/null)'";

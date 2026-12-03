@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-let
+{pkgs, ...}: let
   emacsPkg = pkgs.emacs;
 
   emacsclient-capture = pkgs.writeShellScriptBin "emacsclient-capture" ''
@@ -23,14 +22,13 @@ let
     icon = "system-file-manager";
     terminal = false;
     type = "Application";
-    mimeTypes = [ "inode/directory" ];
+    mimeTypes = ["inode/directory"];
     categories = [
       "System"
       "FileManager"
     ];
   };
-in
-{
+in {
   programs.emacs = {
     enable = true;
     package = emacsPkg;
@@ -71,7 +69,7 @@ in
     exec = "${emacsclient-capture}/bin/emacsclient-capture -- %u";
     icon = "emacs";
     type = "Application";
-    mimeType = [ "x-scheme-handler/org-protocol" ];
+    mimeType = ["x-scheme-handler/org-protocol"];
     terminal = false;
   };
 }

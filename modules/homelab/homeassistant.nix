@@ -3,8 +3,7 @@
   config,
   vars,
   ...
-}:
-{
+}: {
   services.home-assistant = {
     enable = true;
 
@@ -34,7 +33,7 @@
 
     configWritable = true;
     config = {
-      default_config = { };
+      default_config = {};
       homeassistant = {
         name = "Home";
         unit_system = "metric";
@@ -62,29 +61,27 @@
     };
   };
 
-  systemd.tmpfiles.rules =
-    let
-      configDir = config.services.home-assistant.configDir;
-    in
-    [
-      "f ${configDir}/automations.yaml 0755 hass hass"
-      "f ${configDir}/scenes.yaml 0755 hass hass"
-      "f ${configDir}/scripts.yaml 0755 hass hass"
-      "L+ ${configDir}/www/amoled.css - - - - ${pkgs.writeText "amoled.css" ''
-        @media (prefers-color-scheme: dark) {
-          :host, html, body, ha-card {
-            --md-sys-color-background: #000000;
-            --md-sys-color-surface: #000000;
-            --md-sys-color-surface-dim: #000000;
-            --md-sys-color-surface-container-lowest: #000000;
-            --md-sys-color-surface-container-low: #0d0d0d;
-            --md-sys-color-surface-container: #121212;
-            --md-sys-color-surface-container-high: #1a1a1a;
-            --md-sys-color-surface-container-highest: #222222;
-          }
+  systemd.tmpfiles.rules = let
+    configDir = config.services.home-assistant.configDir;
+  in [
+    "f ${configDir}/automations.yaml 0755 hass hass"
+    "f ${configDir}/scenes.yaml 0755 hass hass"
+    "f ${configDir}/scripts.yaml 0755 hass hass"
+    "L+ ${configDir}/www/amoled.css - - - - ${pkgs.writeText "amoled.css" ''
+      @media (prefers-color-scheme: dark) {
+        :host, html, body, ha-card {
+          --md-sys-color-background: #000000;
+          --md-sys-color-surface: #000000;
+          --md-sys-color-surface-dim: #000000;
+          --md-sys-color-surface-container-lowest: #000000;
+          --md-sys-color-surface-container-low: #0d0d0d;
+          --md-sys-color-surface-container: #121212;
+          --md-sys-color-surface-container-high: #1a1a1a;
+          --md-sys-color-surface-container-highest: #222222;
         }
-      ''}"
-    ];
+      }
+    ''}"
+  ];
 
   homelab.dns.hosts.home = 8123;
 }

@@ -5,9 +5,8 @@
   vars,
   pkgs,
   ...
-}:
-{
-  imports = [ inputs.xremap.homeManagerModules.default ];
+}: {
+  imports = [inputs.xremap.homeManagerModules.default];
 
   config = lib.mkIf osConfig.modules.xremap.enable {
     services.xremap = {
@@ -46,7 +45,7 @@
         {
           name = "Up/Down";
           mode = "default";
-          application.not = [ "emacs" ];
+          application.not = ["emacs"];
           remap = {
             "C-j" = "down";
             "C-k" = "up";
@@ -85,18 +84,16 @@
           After = [
             "graphical-session.target"
           ];
-          PartOf = [ "graphical-session.target" ];
+          PartOf = ["graphical-session.target"];
         };
-        Service =
-          let
-            ydotool = "${pkgs.ydotool}/bin/ydotool";
-            xremap-layer-pause = "${vars.paths.scripts}/xremap-layer-pause";
-          in
-          {
-            ExecStart = " ${xremap-layer-pause} -n niri-snap --stop-cmd '${ydotool} key 193:1 193:0' --start-cmd '${ydotool} key 194:1 194:0'";
-            Restart = "on-failure";
-          };
-        Install.WantedBy = [ "graphical-session.target" ];
+        Service = let
+          ydotool = "${pkgs.ydotool}/bin/ydotool";
+          xremap-layer-pause = "${vars.paths.scripts}/xremap-layer-pause";
+        in {
+          ExecStart = " ${xremap-layer-pause} -n niri-snap --stop-cmd '${ydotool} key 193:1 193:0' --start-cmd '${ydotool} key 194:1 194:0'";
+          Restart = "on-failure";
+        };
+        Install.WantedBy = ["graphical-session.target"];
       };
     };
   };

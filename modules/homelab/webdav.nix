@@ -1,5 +1,4 @@
-{ config, ... }:
-{
+{config, ...}: {
   sops.secrets."homelab/webdav/rikka" = {
     owner = "webdav";
     group = "webdav";
@@ -16,7 +15,7 @@
       RIKKA_PASSWORD=${config.sops.placeholder."homelab/webdav/rikka"}
       NOX_PASSWORD=${config.sops.placeholder."homelab/webdav/nox"}
     '';
-    restartUnits = [ "webdav.service" ];
+    restartUnits = ["webdav.service"];
   };
 
   services.webdav = {

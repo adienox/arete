@@ -1,5 +1,8 @@
-{ pkgs, vars, ... }:
 {
+  pkgs,
+  vars,
+  ...
+}: {
   services.snapper = {
     snapshotInterval = "hourly";
     cleanupInterval = "1d";
@@ -9,7 +12,7 @@
       SUBVOLUME = "/home";
       FSTYPE = "btrfs";
 
-      ALLOW_USERS = [ vars.user ];
+      ALLOW_USERS = [vars.user];
 
       TIMELINE_CREATE = true;
       TIMELINE_CLEANUP = true;

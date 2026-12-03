@@ -1,5 +1,9 @@
-{ inputs, config, ... }: {
-  imports = [ inputs.niri-snap.homeManagerModules.default ];
+{
+  inputs,
+  config,
+  ...
+}: {
+  imports = [inputs.niri-snap.homeManagerModules.default];
   programs.niri-snap = {
     enable = true;
     settings = {

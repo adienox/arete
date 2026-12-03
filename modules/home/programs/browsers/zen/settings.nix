@@ -1,5 +1,4 @@
-{ vars, ... }:
-{
+{vars, ...}: {
   programs.zen-browser.profiles.default.settings = {
     "zen.folders.search.hover-delay" = 500;
     "zen.workspaces.continue-where-left-off" = true;

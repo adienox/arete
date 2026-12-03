@@ -5,7 +5,6 @@
   hostname,
   ...
 }:
-
 # Usage:
 #
 #   services.cacheBuilder = {
@@ -27,7 +26,6 @@
 #   latest.diff                    symlink to the newest report
 #
 # Harmonia serves this machine's /nix/store, signing paths on the fly.
-
 let
   cfg = config.services.cacheBuilder;
 
@@ -44,8 +42,14 @@ let
   flakeAttr = ".#nixosConfigurations.${cfg.targetHost}.config.system.build.toplevel";
 
   # Which tool updates the inputs, and which file/dir records the result.
-  updateCmd = if cfg.useTack then "tack update" else "nix flake update";
-  lockName = if cfg.useTack then ".tack" else "flake.lock";
+  updateCmd =
+    if cfg.useTack
+    then "tack update"
+    else "nix flake update";
+  lockName =
+    if cfg.useTack
+    then ".tack"
+    else "flake.lock";
   lockFile = lib.escapeShellArg lockName;
 
   # ---- Script sections ------------------------------------------------
@@ -142,8 +146,7 @@ let
 
     ${cfg.postScript}
   '';
-in
-{
+in {
   options.services.cacheBuilder = {
     enable = lib.mkEnableOption "nightly build of another host's closure plus a Harmonia binary cache";
 
@@ -253,7 +256,7 @@ in
 
     postScriptPackages = lib.mkOption {
       type = lib.types.listOf lib.types.package;
-      default = [ ];
+      default = [];
       example = lib.literalExpression "[ pkgs.curl pkgs.jq ]";
       description = "Extra packages available on PATH inside postScript.";
     };
@@ -263,14 +266,14 @@ in
     # ---- Cache server -------------------------------------------------
     services.harmonia.cache = {
       enable = true;
-      signKeyPaths = [ cfg.signKeyFile ];
+      signKeyPaths = [cfg.signKeyFile];
       settings = {
         bind = "[::]:${toString cfg.port}";
         priority = cfg.priority;
       };
     };
 
-    networking.firewall.interfaces.${cfg.interface}.allowedTCPPorts = [ cfg.port ];
+    networking.firewall.interfaces.${cfg.interface}.allowedTCPPorts = [cfg.port];
 
     # ---- Builder user -------------------------------------------------
     users.users.cache-builder = {
@@ -278,13 +281,13 @@ in
       group = "cache-builder";
       home = stateDir;
     };
-    users.groups.cache-builder = { };
+    users.groups.cache-builder = {};
 
     # ---- Build service ------------------------------------------------
     systemd.services.cache-builder = {
       description = "Build ${cfg.targetHost}'s system closure and publish ${lockName}";
-      wants = [ "network-online.target" ];
-      after = [ "network-online.target" ];
+      wants = ["network-online.target"];
+      after = ["network-online.target"];
 
       path =
         (with pkgs; [
@@ -334,7 +337,7 @@ in
     };
 
     systemd.timers.cache-builder = {
-      wantedBy = [ "timers.target" ];
+      wantedBy = ["timers.target"];
       timerConfig = {
         OnCalendar = cfg.schedule;
         Persistent = true;

@@ -3,8 +3,7 @@
   lib,
   vars,
   ...
-}:
-{
+}: {
   qt = {
     enable = true;
     platformTheme.name = "qtct";

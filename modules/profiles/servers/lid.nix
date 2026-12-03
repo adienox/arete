@@ -2,11 +2,7 @@
 #
 # logind ignores the lid (default is to suspend) and acpid powers the panel
 # backlight off, so the machine keeps serving with the lid shut.
-{
-  lib,
-  ...
-}:
-{
+{lib, ...}: {
   services.logind.settings.Login = {
     HandleLidSwitch = lib.mkDefault "ignore";
     HandleLidSwitchExternalPower = lib.mkDefault "ignore";

@@ -23,7 +23,7 @@
             size = "100%";
             content = {
               type = "btrfs";
-              extraArgs = [ "-f" ]; # force overwrite existing signatures
+              extraArgs = ["-f"]; # force overwrite existing signatures
               subvolumes = {
                 "@" = {
                   mountpoint = "/";

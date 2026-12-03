@@ -1,5 +1,4 @@
-{ config, ... }:
-{
+{config, ...}: {
   services.tailscale = {
     enable = true;
     authKeyFile = config.sops.secrets."services/tailscale".path;
@@ -8,8 +7,8 @@
   networking.nftables.enable = true;
 
   networking.firewall = {
-    trustedInterfaces = [ "tailscale0" ];
-    allowedUDPPorts = [ config.services.tailscale.port ];
+    trustedInterfaces = ["tailscale0"];
+    allowedUDPPorts = [config.services.tailscale.port];
   };
 
   systemd.services.tailscaled.serviceConfig.Environment = [
