@@ -56,18 +56,18 @@
     "type": "github",
     "owner": "AvengeMedia",
     "repo": "dms-plugin-registry",
-    "rev": "3c28a800a47f4998b495917deb7d19ce3b27c040",
-    "narHash": "sha256-XQAYu6GU1AgMYbISFXzC05a6Xs/4KdUnJJ6cBIypmec=",
-    "lastModified": 1796394352,
+    "rev": "65281180abd5253b2d6f4cbd6a1bf55a89cf7222",
+    "narHash": "sha256-DrOAdZt0z4N99FV+wdJqZX1qT7i/OSC2rj9dy9le43E=",
+    "lastModified": 1796483945,
     "public": true
   },
   "home-manager": {
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "d1cf0f656eb69a0d2806b8ca8c58eeaabb71de7c",
-    "narHash": "sha256-glxniXYcE4w6t5i0SSfl2iRT1iNcT6n4J52KEZayFDA=",
-    "lastModified": 1796401240,
+    "rev": "40c962e04f1b4b9cc9d3c2cbffd353671569e064",
+    "narHash": "sha256-VjVgiw06w0p7noFCoSdJb61D+RtM8mHN+z3WCBzjlGA=",
+    "lastModified": 1796442876,
     "public": true
   },
   "niri-snap": {
@@ -152,8 +152,9 @@
     "type": "github",
     "owner": "xremap",
     "repo": "nix-flake",
-    "rev": "0c48328034c0a6527a0e385555629b65c7db7a8b",
-    "narHash": "sha256-7nqo6Y3hc9J38O/7xzOTq+vnZnoVKVMf16TyDBq72wE=",
-    "lastModified": 1794244210
+    "rev": "d62ab7b014e793b9d9a628fd6526c6bd023cb044",
+    "narHash": "sha256-qkMYEVhgHMBX1Dp/spn7uSA+Vw7o9nvl6LUe2FmomD8=",
+    "lastModified": 1796470725,
+    "public": true
   }
 }
